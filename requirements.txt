@@ -50,3 +50,4 @@ typing-extensions==4.16.0
 typing-inspection==0.4.5
 urllib3==2.8.0
 uvicorn==0.56.0
+-r requirements-web.txt

@@ -1,5 +1,11 @@
 # Atlas
 
+[Open the interactive workspace demo](https://anishchinnam.github.io/atlas/workspace/) · [Setup and architecture](docs/workspace.md)
+
+Investigate a service incident, inspect every MCP tool call and revisit the evidence in a saved conversation. The local app combines a Next.js and TypeScript frontend with a FastAPI server, account-scoped document search and streamed agent activity.
+
+![Atlas investigation workspace](docs/investigate.png)
+
 [240-prompt study](docs/study.md) · [Watch the demo](docs/demo.gif)
 
 <details>
@@ -31,7 +37,9 @@ Local AI engineering studio for investigating service incidents with local model
 
 ## Start
 
-On the configured Mac, double-click Atlas.command or run the following from this directory.
+On the configured Mac, double-click Atlas.command or run `make serve`. Visit http://127.0.0.1:8770 to create a local account. The [workspace guide](docs/workspace.md) covers a lightweight installation and the optional PostgreSQL and Redis stack.
+
+For the original standalone evaluation lab, run the following from this directory.
 
     .venv/bin/python studio.py
 
@@ -44,7 +52,8 @@ For a new installation, use uv and Python 3.11. Tested on Intel macOS. The downl
     bash fetch.sh
     .venv/bin/python -m tuning.train
     .venv/bin/python -m tuning.generative
-    .venv/bin/python studio.py
+    make build
+    make serve
 
 ## 01 · Incident agent
 

@@ -9,3 +9,9 @@ __pycache__/
 results/harness/
 
 /site/
+
+web/node_modules/
+web/.next/
+web/out/
+web/*.tsbuildinfo
+web/next-env.d.ts

@@ -1,0 +1,551 @@
+[
+  {
+    "run_id": "cb9ae22c533b42048b1dedc7cfb9a659",
+    "question": "Compare checkout and search health",
+    "plan": [
+      {
+        "id": "checkout.policy",
+        "function": "retrieve",
+        "service": "checkout",
+        "needs": [],
+        "topic": "policy",
+        "worker": "Researcher"
+      },
+      {
+        "id": "checkout.counts",
+        "function": "metrics",
+        "service": "checkout",
+        "needs": [],
+        "topic": "",
+        "worker": "Analyst"
+      },
+      {
+        "id": "checkout.rate",
+        "function": "rate",
+        "service": "checkout",
+        "needs": [
+          "checkout.counts"
+        ],
+        "topic": "",
+        "worker": "Analyst"
+      },
+      {
+        "id": "checkout.decision",
+        "function": "assess",
+        "service": "checkout",
+        "needs": [
+          "checkout.counts",
+          "checkout.policy",
+          "checkout.rate"
+        ],
+        "topic": "",
+        "worker": "Policy analyst"
+      },
+      {
+        "id": "search.policy",
+        "function": "retrieve",
+        "service": "search",
+        "needs": [],
+        "topic": "policy",
+        "worker": "Researcher"
+      },
+      {
+        "id": "search.counts",
+        "function": "metrics",
+        "service": "search",
+        "needs": [],
+        "topic": "",
+        "worker": "Analyst"
+      },
+      {
+        "id": "search.rate",
+        "function": "rate",
+        "service": "search",
+        "needs": [
+          "search.counts"
+        ],
+        "topic": "",
+        "worker": "Analyst"
+      },
+      {
+        "id": "search.decision",
+        "function": "assess",
+        "service": "search",
+        "needs": [
+          "search.counts",
+          "search.policy",
+          "search.rate"
+        ],
+        "topic": "",
+        "worker": "Policy analyst"
+      },
+      {
+        "id": "gap",
+        "function": "difference",
+        "service": "",
+        "needs": [
+          "checkout.rate",
+          "search.rate"
+        ],
+        "topic": "",
+        "worker": "Comparison analyst"
+      }
+    ],
+    "events": [
+      {
+        "task": "catalog",
+        "worker": "Coordinator",
+        "function": "catalog",
+        "arguments": {},
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "services": [
+            "checkout",
+            "search"
+          ]
+        },
+        "ms": 3
+      },
+      {
+        "task": "checkout.counts",
+        "worker": "Analyst",
+        "function": "metrics",
+        "arguments": {
+          "service": "checkout"
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "failed": 12,
+          "requests": 150
+        },
+        "ms": 29
+      },
+      {
+        "task": "search.policy",
+        "worker": "Researcher",
+        "function": "retrieve",
+        "arguments": {
+          "service": "search",
+          "question": "policy"
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "source": "search.md#1",
+          "text": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes."
+        },
+        "ms": 29
+      },
+      {
+        "task": "checkout.rate",
+        "worker": "Analyst",
+        "function": "rate",
+        "arguments": {
+          "failed": 12,
+          "requests": 150
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "percent": 8.0
+        },
+        "ms": 17
+      },
+      {
+        "task": "checkout.policy",
+        "worker": "Researcher",
+        "function": "retrieve",
+        "arguments": {
+          "service": "checkout",
+          "question": "policy"
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "source": "checkout.md#1",
+          "text": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes."
+        },
+        "ms": 17
+      },
+      {
+        "task": "search.counts",
+        "worker": "Analyst",
+        "function": "metrics",
+        "arguments": {
+          "service": "search"
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "failed": 3,
+          "requests": 300
+        },
+        "ms": 18
+      },
+      {
+        "task": "checkout.decision",
+        "worker": "Policy analyst",
+        "function": "assess",
+        "arguments": {
+          "failed": 12,
+          "requests": 150,
+          "limit": 5.0
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "escalate": true
+        },
+        "ms": 11
+      },
+      {
+        "task": "search.rate",
+        "worker": "Analyst",
+        "function": "rate",
+        "arguments": {
+          "failed": 3,
+          "requests": 300
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "percent": 1.0
+        },
+        "ms": 6
+      },
+      {
+        "task": "gap",
+        "worker": "Comparison analyst",
+        "function": "difference",
+        "arguments": {
+          "first": 8.0,
+          "second": 1.0
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "points": 7.0
+        },
+        "ms": 6
+      },
+      {
+        "task": "search.decision",
+        "worker": "Policy analyst",
+        "function": "assess",
+        "arguments": {
+          "failed": 3,
+          "requests": 300,
+          "limit": 2.0
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "escalate": false
+        },
+        "ms": 7
+      }
+    ],
+    "rounds": [
+      {
+        "draft": [
+          "checkout.decision",
+          "checkout.policy",
+          "checkout.rate"
+        ],
+        "accepted": false,
+        "missing": [
+          "search.policy",
+          "search.rate",
+          "search.decision",
+          "gap"
+        ],
+        "retain": [
+          "checkout.decision",
+          "checkout.policy",
+          "checkout.rate"
+        ],
+        "removed": 0
+      },
+      {
+        "draft": [
+          "search.policy",
+          "checkout.decision",
+          "checkout.policy",
+          "checkout.rate",
+          "search.rate",
+          "search.decision",
+          "gap"
+        ],
+        "accepted": true,
+        "missing": [],
+        "retain": [
+          "search.policy",
+          "checkout.decision",
+          "checkout.policy",
+          "checkout.rate",
+          "search.rate",
+          "search.decision",
+          "gap"
+        ],
+        "removed": 0
+      }
+    ],
+    "context": {
+      "turns": 1,
+      "inherited": false
+    },
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "source": "Simulated data",
+    "status": "verified",
+    "model_route": "docs",
+    "answer": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]\nCheckout \u2014 Escalate. [checkout.policy + checkout.rate]\nCheckout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]\nCheckout failed 12 of 150 requests (8%). [metrics.json#checkout]\nSearch failed 3 of 300 requests (1%). [metrics.json#search]\nSearch \u2014 Within policy. [search.policy + search.rate]\nCheckout minus Search is +7 percentage points. [checkout.rate + search.rate]",
+    "results": {
+      "checkout.counts": {
+        "failed": 12,
+        "requests": 150
+      },
+      "search.policy": {
+        "source": "search.md#1",
+        "text": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes."
+      },
+      "checkout.rate": {
+        "percent": 8.0
+      },
+      "checkout.policy": {
+        "source": "checkout.md#1",
+        "text": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes."
+      },
+      "search.counts": {
+        "failed": 3,
+        "requests": 300
+      },
+      "checkout.decision": {
+        "escalate": true
+      },
+      "search.rate": {
+        "percent": 1.0
+      },
+      "gap": {
+        "points": 7.0
+      },
+      "search.decision": {
+        "escalate": false
+      }
+    },
+    "ms": 12467,
+    "memory": {
+      "services": [
+        "checkout",
+        "search"
+      ],
+      "topics": [
+        "policy",
+        "metrics"
+      ]
+    }
+  },
+  {
+    "run_id": "783210e1360148668be357ae0a377e16",
+    "question": "What is the checkout failure rate?",
+    "plan": [
+      {
+        "id": "checkout.counts",
+        "function": "metrics",
+        "service": "checkout",
+        "needs": [],
+        "topic": "",
+        "worker": "Analyst"
+      },
+      {
+        "id": "checkout.rate",
+        "function": "rate",
+        "service": "checkout",
+        "needs": [
+          "checkout.counts"
+        ],
+        "topic": "",
+        "worker": "Analyst"
+      }
+    ],
+    "events": [
+      {
+        "task": "catalog",
+        "worker": "Coordinator",
+        "function": "catalog",
+        "arguments": {},
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "services": [
+            "checkout",
+            "search"
+          ]
+        },
+        "ms": 3
+      },
+      {
+        "task": "checkout.counts",
+        "worker": "Analyst",
+        "function": "metrics",
+        "arguments": {
+          "service": "checkout"
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "failed": 12,
+          "requests": 150
+        },
+        "ms": 3
+      },
+      {
+        "task": "checkout.rate",
+        "worker": "Analyst",
+        "function": "rate",
+        "arguments": {
+          "failed": 12,
+          "requests": 150
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "percent": 8.0
+        },
+        "ms": 4
+      }
+    ],
+    "rounds": [
+      {
+        "draft": [
+          "checkout.rate"
+        ],
+        "accepted": true,
+        "missing": [],
+        "retain": [
+          "checkout.rate"
+        ],
+        "removed": 0
+      }
+    ],
+    "context": {
+      "turns": 1,
+      "inherited": false
+    },
+    "services": [
+      "checkout"
+    ],
+    "source": "Simulated data",
+    "status": "verified",
+    "model_route": "docs",
+    "answer": "Checkout failed 12 of 150 requests (8%). [metrics.json#checkout]",
+    "results": {
+      "checkout.counts": {
+        "failed": 12,
+        "requests": 150
+      },
+      "checkout.rate": {
+        "percent": 8.0
+      }
+    },
+    "ms": 418,
+    "memory": {
+      "services": [
+        "checkout"
+      ],
+      "topics": [
+        "metrics"
+      ]
+    }
+  },
+  {
+    "run_id": "83268d26110b4917af5a485e33b6f7e7",
+    "question": "How do I confirm search recovery?",
+    "plan": [
+      {
+        "id": "search.recovery",
+        "function": "retrieve",
+        "service": "search",
+        "needs": [],
+        "topic": "recovery",
+        "worker": "Researcher"
+      }
+    ],
+    "events": [
+      {
+        "task": "catalog",
+        "worker": "Coordinator",
+        "function": "catalog",
+        "arguments": {},
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "services": [
+            "checkout",
+            "search"
+          ]
+        },
+        "ms": 2
+      },
+      {
+        "task": "search.recovery",
+        "worker": "Researcher",
+        "function": "retrieve",
+        "arguments": {
+          "service": "search",
+          "question": "recovery"
+        },
+        "attempt": 1,
+        "status": "ok",
+        "result": {
+          "source": "search.md#2",
+          "text": "Search recovery. Confirm three successful probes before closing the incident."
+        },
+        "ms": 3
+      }
+    ],
+    "rounds": [
+      {
+        "draft": [
+          "search.recovery"
+        ],
+        "accepted": true,
+        "missing": [],
+        "retain": [
+          "search.recovery"
+        ],
+        "removed": 0
+      }
+    ],
+    "context": {
+      "turns": 1,
+      "inherited": false
+    },
+    "services": [
+      "search"
+    ],
+    "source": "Simulated data",
+    "status": "verified",
+    "model_route": "docs",
+    "answer": "Search recovery. Confirm three successful probes before closing the incident. [search.md#2]",
+    "results": {
+      "search.recovery": {
+        "source": "search.md#2",
+        "text": "Search recovery. Confirm three successful probes before closing the incident."
+      }
+    },
+    "ms": 331,
+    "memory": {
+      "services": [
+        "search"
+      ],
+      "topics": [
+        "recovery"
+      ]
+    }
+  }
+]
