@@ -1,4 +1,9 @@
 # Atlas
+
+**[Explore the evaluation demo](https://anishchinnam.github.io/atlas/)**
+
+Replay 12 saved cases from the three-tool baseline and compare the base and fine-tuned models on 18 prompts. The six-tool agent runs locally. Build the static preview with `python3 scripts/build_demo.py` and serve `site/`.
+
 Local AI engineering studio for investigating service incidents with local models and read-only tools. Compare tool-backed answers, train a language model to route requests, and inspect failure cases in a browser.
 
 ![Atlas workspace](docs/workspace.png)
