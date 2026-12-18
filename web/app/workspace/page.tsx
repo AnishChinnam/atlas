@@ -219,16 +219,84 @@ export default function Home() {
     bottom = useRef<HTMLDivElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
   const active = runs.length > 0 || !!current;
+  const returnKey = "atlas:lab-return";
+  function rememberWorkspace(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0)
+      return;
+    open(false);
+    try {
+      sessionStorage.setItem(
+        returnKey,
+        JSON.stringify({
+          user: state.user,
+          tid,
+          q,
+          library,
+          recording: replay ? examples.indexOf(runs[0]) : -1,
+          expires: Date.now() + 3600000,
+        }),
+      );
+    } catch {
+      /* Back navigation still works with storage disabled. */
+    }
+  }
   async function refresh() {
-    const data = await (await request("state")).json();
+    const data: State = await (await request("state")).json();
     set(data);
     boot(true);
+    return data;
   }
   useEffect(() => {
-    if (!replay)
-      refresh().catch(() =>
-        warn("Workspace unavailable. Restart the Atlas server."),
-      );
+    const clearReturn = () => {
+      try {
+        sessionStorage.removeItem(returnKey);
+      } catch {}
+    };
+    const restored = (event: PageTransitionEvent) => {
+      if (event.persisted) clearReturn();
+    };
+    window.addEventListener("pageshow", restored);
+    let cancelled = false;
+    async function restore() {
+      const data = replay ? start : await refresh();
+      if (cancelled) return;
+      let saved;
+      try {
+        saved = JSON.parse(sessionStorage.getItem(returnKey) || "null");
+      } catch {
+        return;
+      }
+      clearReturn();
+      if (!saved || saved.user !== data.user || saved.expires < Date.now())
+        return;
+      if (replay) {
+        if (examples[saved.recording]) show([examples[saved.recording]]);
+        return;
+      }
+      ask(saved.q);
+      scope(saved.library && data.files.length > 0);
+      if (data.threads.some((t) => t.id === saved.tid)) {
+        lock(true);
+        try {
+          const list = await (await request("threads/" + saved.tid)).json();
+          if (!cancelled) {
+            select(saved.tid);
+            show(list);
+          }
+        } catch {
+          warn("Could not reopen the previous conversation.");
+        } finally {
+          lock(false);
+        }
+      }
+    }
+    restore().catch(() =>
+      warn("Workspace unavailable. Restart the Atlas server."),
+    );
+    return () => {
+      cancelled = true;
+      window.removeEventListener("pageshow", restored);
+    };
   }, []);
   useEffect(() => {
     if (modal) dialog.current?.showModal();
@@ -484,7 +552,7 @@ export default function Home() {
             Library <small className="ml-auto">{state.files.length}</small>
           </button>
         )}
-        <a href={replay ? "/atlas/" : "/lab"}>
+        <a onClick={rememberWorkspace} href={replay ? "/atlas/" : "/lab"}>
           <ChartNoAxesCombined />
           Evaluation lab <ArrowUpRight className="ml-auto" />
         </a>
