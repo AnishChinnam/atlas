@@ -1,4 +1,4 @@
-:HL["/atlas/_next/static/css/8678e3acc2d72a73.css","style"]
+:HL["/atlas/_next/static/css/3a3653614aeb0f6d.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"workspace","h":96,"c":"$Q2"}]]
-0:{"b":"p-5_6xK4S1PJOia1LWhV5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"HqT58Q5y5wi3acp7je4c1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
