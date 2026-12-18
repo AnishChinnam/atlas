@@ -34,6 +34,8 @@ def main():
     (OUT / 'index.html').write_text(html)
     for f in (ROOT / 'ui').glob('*-LICENSE.txt'):
         copyfile(f, OUT / f.name)
+    for asset in ("appearance.js", "atlas.svg"):
+        copyfile(ROOT / "web/public" / asset, OUT / asset)
     (OUT / '.nojekyll').touch()
 
 

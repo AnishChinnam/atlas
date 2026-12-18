@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, FormEvent } from "react";
+import { createElement, useState, useEffect, useRef, FormEvent } from "react";
 import {
   Mountain,
   Plus,
@@ -670,6 +670,7 @@ export default function Home() {
                   ? "Local models"
                   : "Rules mode"}
           </div>
+          {createElement("atlas-appearance")}
           {!replay && !state.user && (
             <button
               className="account"

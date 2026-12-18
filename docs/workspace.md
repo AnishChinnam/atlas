@@ -2,6 +2,10 @@
 
 Atlas runs locally at http://127.0.0.1:8770. The [public demonstration](https://anishchinnam.github.io/atlas/workspace/) replays three saved runs against synthetic data. It has no sign-in form or upload service for visitors.
 
+## Appearance
+
+Open **Appearance** in the header or the evaluation lab sidebar. On small screens use the sun, moon or monitor icon. Light and Dark stay fixed. System follows the device and is the default. The selection is saved in browser storage for this site and updates other tabs on the same origin.
+
 ## First investigation
 
 1. Create a local account with a username and a password of at least ten characters. Use the same hostname when returning. There is no email recovery.
