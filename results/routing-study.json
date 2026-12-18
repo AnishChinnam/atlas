@@ -1,0 +1,5602 @@
+[
+  {
+    "q": "Please show checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 982.991,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 19.123,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 1075.916,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please show checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.73,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 66.64,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 204.21,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please show checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 19.701,
+      "tokens": 26
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 31.052,
+      "tokens": 26
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 234.504,
+      "tokens": 24
+    }
+  },
+  {
+    "q": "Please show checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 18.745,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 20.075,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 241.365,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please show checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.543,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 18.114,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 244.206,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please show checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.159,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 49.058,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 225.375,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please summarize checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.132,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 19.296,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 218.783,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please summarize checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.169,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 18.713,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 208.957,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please summarize checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.87,
+      "tokens": 26
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 18.853,
+      "tokens": 26
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 201.716,
+      "tokens": 24
+    }
+  },
+  {
+    "q": "Please summarize checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.448,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.547,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 254.027,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please summarize checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.058,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 16.616,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 207.749,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please summarize checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.373,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.442,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 246.693,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please report checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.215,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 16.293,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 226.508,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please report checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.117,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 16.748,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 209.766,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please report checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.755,
+      "tokens": 26
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.076,
+      "tokens": 26
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 245.585,
+      "tokens": 24
+    }
+  },
+  {
+    "q": "Please report checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.811,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.922,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 226.683,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please report checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.689,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 16.403,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 215.357,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please report checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.745,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.686,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 201.303,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please explain checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.723,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 16.334,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 165.237,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please explain checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.522,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 16.292,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 168.587,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please explain checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.099,
+      "tokens": 26
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.175,
+      "tokens": 26
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 173.265,
+      "tokens": 24
+    }
+  },
+  {
+    "q": "Please explain checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.727,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.907,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 179.808,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please explain checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.912,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 17.53,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 171.59,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please explain checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 19.388,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 19.761,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 147.125,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "For triage, show checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 19.808,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.595,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 156.906,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, show checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.828,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.062,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 152.232,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, show checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 21.292,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.766,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 177.287,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For triage, show checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 22.424,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.751,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.9,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, show checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 18.894,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.654,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 166.234,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, show checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 18.16,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.682,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 176.353,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, summarize checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.337,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.834,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.634,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, summarize checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.527,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.489,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 178.93,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, summarize checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.446,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.267,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 175.974,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For triage, summarize checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.294,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.913,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 173.121,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, summarize checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.293,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.041,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 166.293,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, summarize checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.481,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.201,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 172.582,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, report checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.214,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.639,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.315,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, report checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.518,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.707,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 151.639,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, report checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.481,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.029,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 151.82,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For triage, report checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.516,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.139,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.009,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, report checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.233,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.775,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 150.518,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, report checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.807,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.2,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.404,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, explain checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.735,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.84,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.807,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, explain checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.084,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.678,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 167.296,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, explain checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.658,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.703,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.946,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For triage, explain checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 18.299,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.63,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.313,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, explain checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.303,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.686,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 166.052,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, explain checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.912,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.268,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.41,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, show checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.515,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.562,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 163.787,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, show checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.172,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.738,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 152.785,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, show checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.71,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.556,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 156.129,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For my notes, show checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.253,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.038,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 158.118,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, show checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.106,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.214,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 174.99,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, show checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.834,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.154,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 184.996,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, summarize checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.508,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.334,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.884,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, summarize checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.329,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.224,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 181.929,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, summarize checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.524,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.506,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 192.77,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For my notes, summarize checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.074,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.936,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.274,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, summarize checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.052,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.463,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.662,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, summarize checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.325,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.568,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 168.031,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, report checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.951,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.814,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 156.124,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, report checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.314,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.384,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 150.582,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, report checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.98,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.537,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 161.599,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For my notes, report checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.551,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.493,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 181.844,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, report checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.093,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.4,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 174.208,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, report checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.884,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.34,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 169.447,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, explain checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.216,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.181,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 164.649,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, explain checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.834,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.885,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 235.402,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, explain checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.819,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.619,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 200.731,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For my notes, explain checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.574,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.481,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 211.474,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, explain checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.245,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.437,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 212.743,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, explain checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.409,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.589,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 229.879,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, show checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.534,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.786,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 179.378,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, show checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.712,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.303,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.767,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, show checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.332,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.927,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 167.322,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For the team, show checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.419,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.342,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 164.638,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, show checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.088,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.631,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 156.323,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, show checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.729,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.784,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.573,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, summarize checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.218,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.459,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 149.981,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, summarize checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.044,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.928,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 151.097,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, summarize checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.966,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.053,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 158.644,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For the team, summarize checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 18.182,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.598,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.207,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, summarize checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.087,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.547,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 149.73,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, summarize checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.745,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.984,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 162.007,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, report checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.448,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.692,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 151.18,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, report checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.572,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.641,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 148.95,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, report checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.888,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.957,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.065,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For the team, report checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.797,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.421,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.772,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, report checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.944,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.379,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.189,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, report checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.421,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.057,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.438,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, explain checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.067,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.382,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 149.043,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, explain checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.971,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.158,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 149.318,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, explain checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.731,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.512,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 161.765,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For the team, explain checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.93,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.097,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.042,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, explain checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.153,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.17,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 165.589,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, explain checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.161,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.069,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.205,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, show checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.674,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.833,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 152.941,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, show checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.005,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.309,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 156.35,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, show checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.039,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.649,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.706,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "Before handoff, show checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.083,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.245,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 167.829,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, show checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.44,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.452,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.34,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, show checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 19.873,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.437,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.931,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, summarize checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.617,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.839,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.398,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, summarize checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.679,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.421,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.136,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, summarize checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.919,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.763,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 162.944,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "Before handoff, summarize checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.177,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.283,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.961,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, summarize checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.373,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.796,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.593,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, summarize checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.034,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.096,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 171.689,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, report checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.628,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.239,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 158.489,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, report checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.564,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.89,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.575,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, report checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.565,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.68,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.284,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "Before handoff, report checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.866,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.135,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 161.413,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, report checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.494,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.185,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.573,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, report checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.043,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.793,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.631,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, explain checkout policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.121,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 23.791,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 150.631,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, explain checkout recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.651,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.978,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.641,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, explain checkout failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.842,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.409,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 156.153,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "Before handoff, explain checkout and search metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.818,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.907,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 223.159,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, explain checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.866,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.221,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 161.007,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, explain checkout and search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "checkout",
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 18.512,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.337,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 162.654,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Please show search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.397,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 17.2,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 147.427,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please show search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.778,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.862,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 138.428,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please show search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.465,
+      "tokens": 26
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.95,
+      "tokens": 26
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 146.504,
+      "tokens": 24
+    }
+  },
+  {
+    "q": "Please show search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.769,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 18.114,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 152.622,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please show search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.53,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 16.568,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 147.728,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please show search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.559,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.961,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 149.958,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please summarize search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.052,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 16.79,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 145.421,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please summarize search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.954,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 16.552,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 144.18,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please summarize search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.717,
+      "tokens": 26
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.46,
+      "tokens": 26
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 142.437,
+      "tokens": 24
+    }
+  },
+  {
+    "q": "Please summarize search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.494,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 18.744,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 150.039,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please summarize search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.206,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.322,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.75,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please summarize search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.997,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 18.653,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 148.255,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please report search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.325,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.424,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.983,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please report search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.803,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.651,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 151.41,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please report search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.85,
+      "tokens": 26
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 18.408,
+      "tokens": 26
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 152.54,
+      "tokens": 24
+    }
+  },
+  {
+    "q": "Please report search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.453,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 20.093,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 148.652,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please report search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.726,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 17.961,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 138.993,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please report search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.518,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 18.717,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 147.15,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please explain search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.248,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 17.679,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 141.816,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please explain search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 15.376,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 17.493,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 144.336,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please explain search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.236,
+      "tokens": 26
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 19.283,
+      "tokens": 26
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 147.658,
+      "tokens": 24
+    }
+  },
+  {
+    "q": "Please explain search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.822,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 25.928,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 143.339,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "Please explain search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 14.906,
+      "tokens": 25
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 19.648,
+      "tokens": 25
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 139.454,
+      "tokens": 23
+    }
+  },
+  {
+    "q": "Please explain search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.074,
+      "tokens": 27
+    },
+    "causal": {
+      "choice": "C",
+      "ms": 20.284,
+      "tokens": 27
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 146.545,
+      "tokens": 25
+    }
+  },
+  {
+    "q": "For triage, show search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.667,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.128,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.541,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, show search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.315,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.546,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 167.498,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, show search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.52,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.509,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.86,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For triage, show search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.054,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.291,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.946,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, show search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.663,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.079,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.609,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, show search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.078,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.874,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.399,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, summarize search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.814,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.935,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.921,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, summarize search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.239,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.849,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.304,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, summarize search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.106,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.165,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.14,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For triage, summarize search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.515,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.45,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.085,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, summarize search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.534,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.317,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.273,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, summarize search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.781,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.7,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 162.096,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, report search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.35,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.977,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.024,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, report search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.039,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.149,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 151.449,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, report search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.495,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.19,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.305,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For triage, report search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.868,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.985,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.041,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, report search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.152,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.318,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 152.965,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, report search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.926,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.01,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 166.889,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, explain search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.97,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.53,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 171.59,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, explain search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.376,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.671,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 166.776,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, explain search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.318,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.083,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 161.312,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For triage, explain search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.689,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.079,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.278,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For triage, explain search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.986,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.561,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 151.101,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For triage, explain search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.539,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.81,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.967,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, show search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.1,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.496,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.282,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, show search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.493,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.937,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 184.812,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, show search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.927,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.346,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 200.167,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For my notes, show search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.219,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.275,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 203.934,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, show search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.169,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.48,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 189.063,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, show search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.228,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.998,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 196.559,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, summarize search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.883,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.335,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 196.527,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, summarize search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.399,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.478,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 184.492,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, summarize search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.448,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.928,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 195.529,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For my notes, summarize search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.097,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.398,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 179.545,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, summarize search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.161,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.379,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 417.672,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, summarize search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.006,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.239,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 241.171,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, report search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.524,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.838,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 260.021,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, report search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.216,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.5,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 250.756,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, report search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.513,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.319,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 294.718,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For my notes, report search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 18.094,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.224,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 218.053,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, report search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.202,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.765,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 205.694,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, report search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.65,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.29,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 213.242,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, explain search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.592,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.946,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 184.148,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, explain search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.756,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.86,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 200.35,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, explain search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.034,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.879,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 184.268,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For my notes, explain search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.265,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.617,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 169.798,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For my notes, explain search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.534,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.21,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 184.166,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For my notes, explain search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.017,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.241,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 202.082,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, show search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.564,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 22.062,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 174.445,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, show search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.794,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.962,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 192.042,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, show search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.024,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 22.378,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 208.417,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For the team, show search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.978,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.958,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 211.178,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, show search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.937,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.854,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 218.433,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, show search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.29,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.554,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 185.538,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, summarize search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.549,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.453,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.329,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, summarize search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.474,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.264,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.496,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, summarize search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.184,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.858,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 164.123,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For the team, summarize search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.711,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.618,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 172.342,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, summarize search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.797,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.9,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 170.318,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, summarize search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.479,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.681,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 198.475,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, report search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.215,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.757,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 165.909,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, report search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.248,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.788,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.253,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, report search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.327,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.233,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.294,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For the team, report search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.076,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.343,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 172.373,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, report search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.209,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.823,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 164.895,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, report search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.941,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.151,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 168.808,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, explain search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.828,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.828,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 189.898,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, explain search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.733,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.439,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 185.469,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, explain search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.325,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.013,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 175.272,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "For the team, explain search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.55,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.372,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 182.162,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "For the team, explain search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.973,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.089,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 185.66,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "For the team, explain search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.646,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 17.911,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.614,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, show search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.739,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.819,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 152.824,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, show search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.882,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.163,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 155.009,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, show search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.325,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.246,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 164.272,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "Before handoff, show search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.902,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.017,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 169.999,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, show search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.801,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.326,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 158.598,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, show search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.934,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.505,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 174.105,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, summarize search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.51,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.024,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 188.865,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, summarize search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.107,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.442,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.222,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, summarize search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.625,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 18.558,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 158.514,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "Before handoff, summarize search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.405,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.044,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.658,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, summarize search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.128,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.106,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 156.24,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, summarize search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.332,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.59,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 165.296,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, report search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.265,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.601,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 158.653,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, report search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.18,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 19.019,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.932,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, report search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.556,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.002,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 185.153,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "Before handoff, report search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.173,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.797,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 170.718,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, report search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.447,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.502,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.875,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, report search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.276,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.361,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 157.453,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, explain search policy.",
+    "gold": "A",
+    "topic": "policy",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.445,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "A",
+      "ms": 20.768,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 153.913,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, explain search recovery.",
+    "gold": "A",
+    "topic": "recovery",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.39,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.744,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.797,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, explain search failure rate.",
+    "gold": "B",
+    "topic": "failure rate",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.495,
+      "tokens": 29
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.427,
+      "tokens": 29
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 160.629,
+      "tokens": 27
+    }
+  },
+  {
+    "q": "Before handoff, explain search and checkout metrics.",
+    "gold": "B",
+    "topic": "metrics",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.568,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.724,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 159.334,
+      "tokens": 28
+    }
+  },
+  {
+    "q": "Before handoff, explain search health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 16.675,
+      "tokens": 28
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 20.632,
+      "tokens": 28
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 154.949,
+      "tokens": 26
+    }
+  },
+  {
+    "q": "Before handoff, explain search and checkout health.",
+    "gold": "C",
+    "topic": "health",
+    "services": [
+      "search",
+      "checkout"
+    ],
+    "pythia": {
+      "choice": "A",
+      "ms": 17.277,
+      "tokens": 30
+    },
+    "causal": {
+      "choice": "B",
+      "ms": 21.724,
+      "tokens": 30
+    },
+    "writer": {
+      "choice": "A",
+      "ms": 158.611,
+      "tokens": 28
+    }
+  }
+]
