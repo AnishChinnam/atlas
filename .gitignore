@@ -6,3 +6,4 @@ __pycache__/
 .state/
 .env
 .ruff_cache/
+results/harness/

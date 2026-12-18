@@ -1,0 +1,1 @@
+target.py defines escalate(failed, requests, limit_pct). Escalate only when the failure rate strictly exceeds limit_pct. Right now it escalates at exactly the limit too. Fix target.py so every test in test_code.py passes. Do not edit test_code.py.
