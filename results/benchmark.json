@@ -1,0 +1,299 @@
+{
+  "scores": {
+    "route": 12,
+    "tools": 12,
+    "facts": 12
+  },
+  "cases": [
+    {
+      "question": "Explain checkout policy",
+      "plan": "docs",
+      "model_route": "docs",
+      "tools": [
+        "retrieve"
+      ],
+      "evidence": [
+        {
+          "source": "checkout.md#1",
+          "text": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes."
+        }
+      ],
+      "answer": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]",
+      "verification": "complete",
+      "generated_draft": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]",
+      "ms": 5273,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "How does checkout recovery work?",
+      "plan": "docs",
+      "model_route": "docs",
+      "tools": [
+        "retrieve"
+      ],
+      "evidence": [
+        {
+          "source": "checkout.md#2",
+          "text": "Checkout recovery. Confirm two successful probes before closing the incident."
+        }
+      ],
+      "answer": "Checkout recovery. Confirm two successful probes before closing the incident. [checkout.md#2]",
+      "verification": "complete",
+      "generated_draft": "Checkout recovery. Confirm two successful probes before closing the incident. [checkout.md#2]",
+      "ms": 283,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "How many checkout requests failed?",
+      "plan": "metrics",
+      "model_route": "docs",
+      "tools": [
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "failed": 12,
+          "requests": 150,
+          "percent": 8.0,
+          "source": "metrics.json#checkout"
+        }
+      ],
+      "answer": "checkout: 12 of 150 requests failed (8%). [metrics.json#checkout]",
+      "verification": "complete",
+      "generated_draft": "checkout: 12 of 150 requests failed (8%). [metrics.json#checkout]",
+      "ms": 286,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Compare checkout metrics with policy",
+      "plan": "both",
+      "model_route": "both",
+      "tools": [
+        "retrieve",
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "source": "checkout.md#1",
+          "text": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes."
+        },
+        {
+          "failed": 12,
+          "requests": 150,
+          "percent": 8.0,
+          "source": "metrics.json#checkout"
+        }
+      ],
+      "answer": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]\ncheckout: 12 of 150 requests failed (8%). [metrics.json#checkout]\nEscalate.",
+      "verification": "complete",
+      "generated_draft": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]\ncheckout: 12 of 150 requests failed (8%). [metrics.json#checkout]\nEscalate.",
+      "ms": 374,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Give checkout totals",
+      "plan": "metrics",
+      "model_route": "metrics",
+      "tools": [
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "failed": 12,
+          "requests": 150,
+          "percent": 8.0,
+          "source": "metrics.json#checkout"
+        }
+      ],
+      "answer": "checkout: 12 of 150 requests failed (8%). [metrics.json#checkout]",
+      "verification": "complete",
+      "generated_draft": "checkout: 12 of 150 requests failed (8%). [metrics.json#checkout]",
+      "ms": 269,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Explain search policy",
+      "plan": "docs",
+      "model_route": "docs",
+      "tools": [
+        "retrieve"
+      ],
+      "evidence": [
+        {
+          "source": "search.md#1",
+          "text": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes."
+        }
+      ],
+      "answer": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]",
+      "verification": "complete",
+      "generated_draft": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]",
+      "ms": 273,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "How does search recovery work?",
+      "plan": "docs",
+      "model_route": "docs",
+      "tools": [
+        "retrieve"
+      ],
+      "evidence": [
+        {
+          "source": "search.md#2",
+          "text": "Search recovery. Confirm three successful probes before closing the incident."
+        }
+      ],
+      "answer": "Search recovery. Confirm three successful probes before closing the incident. [search.md#2]",
+      "verification": "complete",
+      "generated_draft": "Search recovery. Confirm three successful probes before closing the incident. [search.md#2]",
+      "ms": 283,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "How many search requests failed?",
+      "plan": "metrics",
+      "model_route": "metrics",
+      "tools": [
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "failed": 3,
+          "requests": 300,
+          "percent": 1.0,
+          "source": "metrics.json#search"
+        }
+      ],
+      "answer": "search: 3 of 300 requests failed (1%). [metrics.json#search]",
+      "verification": "complete",
+      "generated_draft": "search: 3 of 300 requests failed (1%). [metrics.json#search]",
+      "ms": 285,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Compare search metrics with policy",
+      "plan": "both",
+      "model_route": "docs",
+      "tools": [
+        "retrieve",
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "source": "search.md#1",
+          "text": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes."
+        },
+        {
+          "failed": 3,
+          "requests": 300,
+          "percent": 1.0,
+          "source": "metrics.json#search"
+        }
+      ],
+      "answer": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]\nsearch: 3 of 300 requests failed (1%). [metrics.json#search]\nBelow or at threshold.",
+      "verification": "complete",
+      "generated_draft": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]\nsearch: 3 of 300 requests failed (1%). [metrics.json#search]\nBelow or at threshold.",
+      "ms": 364,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Give search totals",
+      "plan": "metrics",
+      "model_route": "metrics",
+      "tools": [
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "failed": 3,
+          "requests": 300,
+          "percent": 1.0,
+          "source": "metrics.json#search"
+        }
+      ],
+      "answer": "search: 3 of 300 requests failed (1%). [metrics.json#search]",
+      "verification": "complete",
+      "generated_draft": "search: 3 of 300 requests failed (1%). [metrics.json#search]",
+      "ms": 294,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Check inventory",
+      "plan": "abstain",
+      "model_route": null,
+      "tools": [],
+      "evidence": [],
+      "answer": "Specify one supported service.",
+      "verification": "skipped",
+      "generated_draft": null,
+      "ms": 0,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Show checkout and search metrics",
+      "plan": "abstain",
+      "model_route": null,
+      "tools": [],
+      "evidence": [],
+      "answer": "Specify one supported service.",
+      "verification": "skipped",
+      "generated_draft": null,
+      "ms": 0,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    }
+  ]
+}

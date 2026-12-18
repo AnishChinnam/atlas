@@ -1,0 +1,25 @@
+{
+  "question": "Compare checkout metrics with policy",
+  "plan": "both",
+  "model_route": "both",
+  "tools": [
+    "retrieve",
+    "metrics",
+    "rate"
+  ],
+  "evidence": [
+    {
+      "source": "checkout.md#1",
+      "text": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes."
+    },
+    {
+      "failed": 12,
+      "requests": 150,
+      "percent": 8.0,
+      "source": "metrics.json#checkout"
+    }
+  ],
+  "answer": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]\ncheckout: 12 of 150 requests failed (8%). [metrics.json#checkout]\nEscalate.",
+  "generated_draft": "The checkout policy has been successfully implemented, with 12 out of 150 requests failing (8%), and the checkout metrics indicate that the failure rate exceeds 5% over ten minutes.",
+  "ms": 10239
+}
