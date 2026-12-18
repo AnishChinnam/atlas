@@ -158,10 +158,52 @@ main .hero p{font-size:15px;margin-top:8px}
 #body .form .primary{padding:13px 16px;justify-content:space-between}
 #body .chips{gap:0 14px}main #body .chips button{font-size:14px;min-height:44px}
 }
+/* Keep the return route independent of the three lab views. */
+.bar .return-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#ffc395;font:500 15px/1.2 Plex,Arial,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap}
+.return-link svg{width:18px;height:18px}
+.bar .return-link:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+.bar .return-link:focus-visible{outline:2px solid #ffc395;outline-offset:3px;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){
+.return-link svg{transition:transform .16s ease-out}
+.return-link:hover svg{transform:translateX(-3px)}
+}
+@media(min-width:901px){
+.bar{gap:24px;overflow-y:auto}
+.bar .return-link{border-bottom:1px solid #2b394b;padding-bottom:14px;margin-top:4px}
+}
+@media(max-width:900px){
+header{position:sticky;top:0;z-index:10;background:#0d1622}
+.bar .status{display:none}
+.bar{flex-wrap:wrap;height:auto;gap:0;justify-content:space-between;padding:9px 0 0}
+.bar nav{order:3;width:100%;display:flex;justify-content:space-between;gap:4px}
+.bar nav button{padding:12px 0;min-height:44px}
+}
+@media(max-width:400px){
+.bar .brand{font-size:26px;gap:6px}
+.bar .brand svg{width:24px}
+.bar .return-link{font-size:14px;gap:5px}
+}
 </style></head>
-<header><div class="bar"><div class="brand"><svg viewBox="0 0 44 36" width="41" aria-hidden="true"><path fill="#214bea" d="M0 34 19 1h7L7 34zm12 0L28 6l16 28H32l-5-9 4-7-3-5-12 21z"/></svg>Atlas</div><nav><button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M9 9v11"/></svg>Workspace</button><button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h3m4 0h9M9 4h4v4H9zM14 10h4v4h-4zM7 16h4v4H7z"/></svg>Fine-tuning</button><button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Evaluations</button></nav><span class="status"><i></i>Saved results</span></div></header>
-<main><section class="hero" id="hero"></section><div id="body"></div><footer>Atlas by Bhanu Anish Chinnam &nbsp; · &nbsp; <a href="https://github.com/AnishChinnam/atlas" style="color:inherit">Source and setup</a> · <a style="color:inherit" href="./workspace/">Open workspace</a></footer></main>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 44 36" width="41" aria-hidden="true"><path fill="#214bea" d="M0 34 19 1h7L7 34zm12 0L28 6l16 28H32l-5-9 4-7-3-5-12 21z"/></svg>Atlas</div>
+<a class="return-link" href="/atlas/workspace/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to workspace</a>
+<nav aria-label="Evaluation lab"><button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M9 9v11"/></svg>Incidents</button><button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h3m4 0h9M9 4h4v4H9zM14 10h4v4h-4zM7 16h4v4H7z"/></svg>Fine-tuning</button><button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Evaluations</button></nav><span class="status"><i></i>Saved results</span></div></header>
+<main><section class="hero" id="hero"></section><div id="body"></div><footer>Atlas by Bhanu Anish Chinnam &nbsp; · &nbsp; <a href="https://github.com/AnishChinnam/atlas" style="color:inherit">Source and setup</a></footer></main>
 <script>
+
+const backLink=document.querySelector('.return-link');
+// The standalone lab runs on its own port. The integrated lab and Pages share the app origin.
+if(location.pathname==='/' && ['localhost','127.0.0.1'].includes(location.hostname)){
+  backLink.port='8770';
+}
+backLink.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey||event.button!==0)return;
+  const nav=window.navigation;
+  const previous=nav?.entries?.().find(item=>item.index===nav.currentEntry.index-1);
+  if(previous?.url && new URL(previous.url).pathname==='/atlas/workspace/' && new URL(previous.url).origin===backLink.origin){
+    event.preventDefault();
+    history.back();
+  }
+});
 
 const $=s=>document.querySelector(s), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let D,last,loading=false,tab=0,err='';
