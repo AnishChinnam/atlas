@@ -291,7 +291,8 @@ def validate(t, args, out):
 
 
 class Tools:
-    def __init__(self, session, schemas):
+    def __init__(self, session, schemas, emit=None):
+        self.emit = emit
         self.session = session
         self.schemas = schemas
         self.events = []
@@ -316,6 +317,8 @@ class Tools:
                 status="failed",
             )
             self.events.append(event)
+            if self.emit:
+                self.emit("started", dict(event, status="running"))
             start = time.monotonic()
             try:
                 result = await asyncio.wait_for(
@@ -335,6 +338,8 @@ class Tools:
                 raise Rejected("Malformed tool response") from exc
             finally:
                 event["ms"] = round((time.monotonic() - start) * 1000)
+                if self.emit:
+                    self.emit("tool", event.copy())
 
 
 class Worker:
@@ -451,7 +456,7 @@ async def reflect(q, claims, generator):
 
 
 async def investigate(
-    session, q, memory, key, select=choose, route=model_route, generator=None
+    session, q, memory, key, select=choose, route=model_route, generator=None, emit=None
 ):
     started = time.monotonic()
     schemas = {
@@ -459,7 +464,7 @@ async def investigate(
         for t in (await session.list_tools()).tools
         if t.name in ROLES
     }
-    bus = Tools(session, schemas)
+    bus = Tools(session, schemas, emit)
     history = memory.read(key)
     response = dict(
         run_id=uuid.uuid4().hex,
@@ -484,6 +489,8 @@ async def investigate(
             model_route=raw,
         )
         response["context"]["inherited"] = inherited
+        if emit:
+            emit("plan", response["plan"])
         if not tasks:
             response["answer"] = (
                 "Available services: "
@@ -495,6 +502,8 @@ async def investigate(
         else:
             results = await execute(q, tasks, bus, select)
             claims = facts(tasks, results)
+            if emit:
+                emit("review", list(claims))
             answer, rounds = await reflect(q, claims, generator or Generator())
             response.update(
                 answer=answer, rounds=rounds, status="verified", results=results

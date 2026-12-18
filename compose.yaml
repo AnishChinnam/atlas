@@ -1,0 +1,33 @@
+services:
+  atlas:
+    build: .
+    ports: ["127.0.0.1:8770:8770"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://atlas:${ATLAS_DB_PASSWORD:?Set a random hex password}@db:5432/atlas
+      REDIS_URL: redis://cache:6379/0
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8770/api/state',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${ATLAS_DB_PASSWORD:?Set a random hex password}
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "atlas"]
+      interval: 3s
+      retries: 15
+  cache:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      retries: 10
+volumes:
+  data:
