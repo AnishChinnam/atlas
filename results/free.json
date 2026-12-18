@@ -1,0 +1,299 @@
+{
+  "scores": {
+    "route": 12,
+    "tools": 12,
+    "facts": 12
+  },
+  "cases": [
+    {
+      "question": "Explain checkout policy",
+      "plan": "docs",
+      "model_route": "docs",
+      "tools": [
+        "retrieve"
+      ],
+      "evidence": [
+        {
+          "source": "checkout.md#1",
+          "text": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes."
+        }
+      ],
+      "answer": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]",
+      "verification": "unverified",
+      "generated_draft": "Checkout policy: Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]",
+      "ms": 7596,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "How does checkout recovery work?",
+      "plan": "docs",
+      "model_route": "docs",
+      "tools": [
+        "retrieve"
+      ],
+      "evidence": [
+        {
+          "source": "checkout.md#2",
+          "text": "Checkout recovery. Confirm two successful probes before closing the incident."
+        }
+      ],
+      "answer": "Checkout recovery. Confirm two successful probes before closing the incident. [checkout.md#2]",
+      "verification": "unverified",
+      "generated_draft": "Checkout recovery involves a series of steps to recover from a failed checkout. The process typically involves confirming that two probes have been executed before closing the incident. This ensures that the checkout was successful and that the necessary actions have been taken to resolve the issue.",
+      "ms": 5743,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "How many checkout requests failed?",
+      "plan": "metrics",
+      "model_route": "docs",
+      "tools": [
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "failed": 12,
+          "requests": 150,
+          "percent": 8.0,
+          "source": "metrics.json#checkout"
+        }
+      ],
+      "answer": "checkout: 12 of 150 requests failed (8%). [metrics.json#checkout]",
+      "verification": "unverified",
+      "generated_draft": "The evidence states that 12 out of 150 checkout requests failed, with 8% of these failures being due to issues with the checkout process.",
+      "ms": 3856,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Compare checkout metrics with policy",
+      "plan": "both",
+      "model_route": "both",
+      "tools": [
+        "retrieve",
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "source": "checkout.md#1",
+          "text": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes."
+        },
+        {
+          "failed": 12,
+          "requests": 150,
+          "percent": 8.0,
+          "source": "metrics.json#checkout"
+        }
+      ],
+      "answer": "Checkout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]\ncheckout: 12 of 150 requests failed (8%). [metrics.json#checkout]\nEscalate.",
+      "verification": "unverified",
+      "generated_draft": "To compare checkout metrics with the specified policy, we need to analyze the checkout failure rate and the escalation process. Here's a comparison of the checkout metrics with the given policy:\n\n### Checkout Metrics\n- **Checkout Policy:** Escalate when the failure rate exceeds 5% over ten minutes.\n- **Checkout Failure Rate:** 8% (12 out of 150 requests failed).\n\n### Escalation Process\n- **Escalation:** When the failure rate exceeds 5%,",
+      "ms": 11353,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Give checkout totals",
+      "plan": "metrics",
+      "model_route": "metrics",
+      "tools": [
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "failed": 12,
+          "requests": 150,
+          "percent": 8.0,
+          "source": "metrics.json#checkout"
+        }
+      ],
+      "answer": "checkout: 12 of 150 requests failed (8%). [metrics.json#checkout]",
+      "verification": "unverified",
+      "generated_draft": "Checkout totals:\n- 12 requests failed out of 150\n- 8% of requests failed",
+      "ms": 2782,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Explain search policy",
+      "plan": "docs",
+      "model_route": "docs",
+      "tools": [
+        "retrieve"
+      ],
+      "evidence": [
+        {
+          "source": "search.md#1",
+          "text": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes."
+        }
+      ],
+      "answer": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]",
+      "verification": "unverified",
+      "generated_draft": "Search policy: Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]",
+      "ms": 2917,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "How does search recovery work?",
+      "plan": "docs",
+      "model_route": "docs",
+      "tools": [
+        "retrieve"
+      ],
+      "evidence": [
+        {
+          "source": "search.md#2",
+          "text": "Search recovery. Confirm three successful probes before closing the incident."
+        }
+      ],
+      "answer": "Search recovery. Confirm three successful probes before closing the incident. [search.md#2]",
+      "verification": "unverified",
+      "generated_draft": "Search recovery involves a series of steps to recover evidence after a search operation has been completed. The process typically involves three main stages:\n\n1. **Initial Search**: The first step is to conduct a thorough search of the area or location where the evidence was found. This involves scanning the area for any potential evidence.\n\n2. **Search Recovery**: Once the initial search is complete, the next step is to confirm that the search was successful. This involves verifying that the search was indeed conducted and that the evidence",
+      "ms": 11362,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "How many search requests failed?",
+      "plan": "metrics",
+      "model_route": "metrics",
+      "tools": [
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "failed": 3,
+          "requests": 300,
+          "percent": 1.0,
+          "source": "metrics.json#search"
+        }
+      ],
+      "answer": "search: 3 of 300 requests failed (1%). [metrics.json#search]",
+      "verification": "unverified",
+      "generated_draft": "The evidence states that 3 out of 300 search requests failed, with 1% of these failures being marked as \"1\".",
+      "ms": 3435,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Compare search metrics with policy",
+      "plan": "both",
+      "model_route": "docs",
+      "tools": [
+        "retrieve",
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "source": "search.md#1",
+          "text": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes."
+        },
+        {
+          "failed": 3,
+          "requests": 300,
+          "percent": 1.0,
+          "source": "metrics.json#search"
+        }
+      ],
+      "answer": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]\nsearch: 3 of 300 requests failed (1%). [metrics.json#search]\nBelow or at threshold.",
+      "verification": "unverified",
+      "generated_draft": "Compare search metrics with policy.\n\nEvidence: Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]\nsearch: 3 of 300 requests failed (1%). [metrics.json#search]\n\nBelow or at threshold.",
+      "ms": 6410,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Give search totals",
+      "plan": "metrics",
+      "model_route": "metrics",
+      "tools": [
+        "metrics",
+        "rate"
+      ],
+      "evidence": [
+        {
+          "failed": 3,
+          "requests": 300,
+          "percent": 1.0,
+          "source": "metrics.json#search"
+        }
+      ],
+      "answer": "search: 3 of 300 requests failed (1%). [metrics.json#search]",
+      "verification": "unverified",
+      "generated_draft": "The search results for the keyword \"3 of 300 requests failed (1%)\" were 3 of 300 requests that failed. This indicates that the search was successful in 99% of the cases, with only 1% of the requests failing. The failure rate is 1%, which is within the acceptable range for most search queries.",
+      "ms": 8620,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Check inventory",
+      "plan": "abstain",
+      "model_route": null,
+      "tools": [],
+      "evidence": [],
+      "answer": "Specify one supported service.",
+      "verification": "skipped",
+      "generated_draft": null,
+      "ms": 0,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    },
+    {
+      "question": "Show checkout and search metrics",
+      "plan": "abstain",
+      "model_route": null,
+      "tools": [],
+      "evidence": [],
+      "answer": "Specify one supported service.",
+      "verification": "skipped",
+      "generated_draft": null,
+      "ms": 0,
+      "checks": {
+        "route": true,
+        "tools": true,
+        "facts": true
+      }
+    }
+  ]
+}

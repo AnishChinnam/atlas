@@ -1,0 +1,205 @@
+{
+  "before": {
+    "constrained_correct": 6,
+    "free_correct": 0,
+    "mean_loss": 4.959407806396484,
+    "predictions": [
+      {
+        "question": "summarize catalog policy",
+        "expected": "docs",
+        "prediction": "docs"
+      },
+      {
+        "question": "summarize payments policy",
+        "expected": "docs",
+        "prediction": "docs"
+      },
+      {
+        "question": "what does the catalog runbook say",
+        "expected": "docs",
+        "prediction": "docs"
+      },
+      {
+        "question": "what does the payments runbook say",
+        "expected": "docs",
+        "prediction": "docs"
+      },
+      {
+        "question": "describe catalog recovery rules",
+        "expected": "docs",
+        "prediction": "docs"
+      },
+      {
+        "question": "describe payments recovery rules",
+        "expected": "docs",
+        "prediction": "docs"
+      },
+      {
+        "question": "compute catalog failure rate",
+        "expected": "metrics",
+        "prediction": "docs"
+      },
+      {
+        "question": "compute payments failure rate",
+        "expected": "metrics",
+        "prediction": "docs"
+      },
+      {
+        "question": "count failed catalog requests",
+        "expected": "metrics",
+        "prediction": "docs"
+      },
+      {
+        "question": "count failed payments requests",
+        "expected": "metrics",
+        "prediction": "docs"
+      },
+      {
+        "question": "show catalog totals",
+        "expected": "metrics",
+        "prediction": "docs"
+      },
+      {
+        "question": "show payments totals",
+        "expected": "metrics",
+        "prediction": "docs"
+      },
+      {
+        "question": "compare catalog errors to policy",
+        "expected": "both",
+        "prediction": "docs"
+      },
+      {
+        "question": "compare payments errors to policy",
+        "expected": "both",
+        "prediction": "docs"
+      },
+      {
+        "question": "list catalog statistics and rules",
+        "expected": "both",
+        "prediction": "docs"
+      },
+      {
+        "question": "list payments statistics and rules",
+        "expected": "both",
+        "prediction": "docs"
+      },
+      {
+        "question": "get catalog runbook and failure rate",
+        "expected": "both",
+        "prediction": "docs"
+      },
+      {
+        "question": "get payments runbook and failure rate",
+        "expected": "both",
+        "prediction": "docs"
+      }
+    ]
+  },
+  "loss": [
+    1.8962269888983831,
+    1.0103822747866313,
+    0.8292092680931091,
+    0.4284961190488603,
+    0.6118615983674923
+  ],
+  "held_out": 18,
+  "train": 72,
+  "after": {
+    "constrained_correct": 14,
+    "free_correct": 14,
+    "mean_loss": 0.748769223690033,
+    "predictions": [
+      {
+        "question": "summarize catalog policy",
+        "expected": "docs",
+        "prediction": "metrics"
+      },
+      {
+        "question": "summarize payments policy",
+        "expected": "docs",
+        "prediction": "metrics"
+      },
+      {
+        "question": "what does the catalog runbook say",
+        "expected": "docs",
+        "prediction": "docs"
+      },
+      {
+        "question": "what does the payments runbook say",
+        "expected": "docs",
+        "prediction": "docs"
+      },
+      {
+        "question": "describe catalog recovery rules",
+        "expected": "docs",
+        "prediction": "metrics"
+      },
+      {
+        "question": "describe payments recovery rules",
+        "expected": "docs",
+        "prediction": "metrics"
+      },
+      {
+        "question": "compute catalog failure rate",
+        "expected": "metrics",
+        "prediction": "metrics"
+      },
+      {
+        "question": "compute payments failure rate",
+        "expected": "metrics",
+        "prediction": "metrics"
+      },
+      {
+        "question": "count failed catalog requests",
+        "expected": "metrics",
+        "prediction": "metrics"
+      },
+      {
+        "question": "count failed payments requests",
+        "expected": "metrics",
+        "prediction": "metrics"
+      },
+      {
+        "question": "show catalog totals",
+        "expected": "metrics",
+        "prediction": "metrics"
+      },
+      {
+        "question": "show payments totals",
+        "expected": "metrics",
+        "prediction": "metrics"
+      },
+      {
+        "question": "compare catalog errors to policy",
+        "expected": "both",
+        "prediction": "both"
+      },
+      {
+        "question": "compare payments errors to policy",
+        "expected": "both",
+        "prediction": "both"
+      },
+      {
+        "question": "list catalog statistics and rules",
+        "expected": "both",
+        "prediction": "both"
+      },
+      {
+        "question": "list payments statistics and rules",
+        "expected": "both",
+        "prediction": "both"
+      },
+      {
+        "question": "get catalog runbook and failure rate",
+        "expected": "both",
+        "prediction": "both"
+      },
+      {
+        "question": "get payments runbook and failure rate",
+        "expected": "both",
+        "prediction": "both"
+      }
+    ]
+  }
+}

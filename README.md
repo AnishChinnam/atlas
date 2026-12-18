@@ -1,0 +1,75 @@
+# Atlas
+Local AI engineering studio for investigating service incidents with local models and read-only tools. Compare tool-backed answers, train a language model to route requests, and inspect failure cases in a browser.
+
+![Atlas workspace](docs/workspace.png)
+
+## Start
+
+On the configured Mac, double-click Atlas.command or run the following from this directory.
+
+    .venv/bin/python studio.py
+
+Open http://127.0.0.1:8765 and click **Run analysis**. Choose **Search recovery** for a single-source example. Try **Compare checkout metrics with policy** for parallel retrieval and computation. The saved examples use artificial ten-minute windows. Model requests run one at a time. Pages and reports load independently.
+
+For a new installation, use uv and Python 3.11. Tested on Intel macOS. The download script retrieves pinned Hugging Face model revisions. The source archive excludes weights, adapters and the virtual environment.
+
+    uv venv --python 3.11
+    uv pip install --python .venv/bin/python -r requirements.txt
+    bash fetch.sh
+    .venv/bin/python -m tuning.train
+    .venv/bin/python -m tuning.generative
+    .venv/bin/python studio.py
+
+## 01 · Incident agent
+
+    .venv/bin/python -m agent "Compare checkout and search against policy and include recovery"
+    .venv/bin/python -m agent "What about search?"
+    .venv/bin/python -m agent "How does it recover?"
+    .venv/bin/python -m agent --forget
+    .venv/bin/python -m unittest discover -s tests
+
+Pass --thread NAME to separate command-line conversations. Browser sessions use a random HttpOnly, SameSite cookie. The context drawer can clear the current browser memory. SQLite retains up to eight compact service and topic records per thread, with a 1,600-character read budget and seven-day expiry checked on access. Raw prompts, responses and measurements are excluded. Follow-ups resolve the most recent scope and fetch fresh evidence.
+
+### Execution
+
+1. The MCP client discovers functions over stdio. A coordinator requests the service catalog. Explicit rules and a Pythia routing fallback decompose the request into a dependency graph. Atlas supports checkout and search.
+2. A researcher retrieves Markdown runbook sections using SQLite FTS5 and BM25. A metrics analyst gathers counts and computes rates. Policy and comparison workers depend on the earlier results. Independent workers run concurrently in each round.
+3. When several calls are eligible for one worker, Qwen selects the next action from a bounded list. The executor binds arguments from validated results, checks tool schemas and role permissions, and verifies numeric outputs. Calls are limited to 24 attempts per run with five seconds per attempt and one retry for connection errors or timeouts.
+4. The generator uses Qwen to prioritize cited claims in an initial three-item brief. A deterministic evaluator checks missing, duplicate and unknown claim IDs. If needed, the generator rebuilds the answer with the evaluator feedback. Two failed attempts block the answer. This verifies coverage and provenance, not the truth of the source material.
+5. Expand Run details to inspect dependencies, tool inputs, outputs, timings and review rounds. The live workspace and the saved three-tool baseline in Evaluations use separate paths. Run the historical benchmark with python -m evals.bench under the original fixture configuration.
+
+### Read-only PulseCheck integration
+
+    ATLAS_PULSE_DB=/absolute/path/to/pulsecheck.db ATLAS_PORT=8777 .venv/bin/python studio.py
+
+Use an existing PulseCheck SQLite database with monitors named Checkout and Search, optionally suffixed with “ service”. Only the last ten minutes of checks are counted. Missing or ambiguous monitors and empty windows block the decision. The local Markdown policies still apply. Leave ATLAS_PULSE_DB unset for bundled data.
+
+### Scope
+
+The server is restricted to loopback. A single model lane returns HTTP 429 when occupied. The 90-second async deadline does not kill native inference threads. There is no public authentication, distributed queue, deployment service or automatic remediation. Use a private machine. The tool allowlist is deliberately narrow. Ambiguous phrasing can be misrouted. Confirm policies and evidence before acting.
+
+## 02 · [LoRA experiments](docs/training.png)
+
+The two training commands above produce separate adapters. Both use 72 synthetic prompts and 18 held-out prompts with reserved service names and question templates.
+
+| Experiment | Baseline | Adapted | Trainable parameters |
+|---|---:|---:|---:|
+| Classification head and LoRA | 6/18 | 14/18 | 99,840 |
+| Causal LM with A/B/C decoding | 6/18 | 14/18 | 98,304 |
+| Same causal LM with unrestricted next token | 0/18 | 14/18 | 98,304 |
+
+The classification baseline has a random head. The causal experiment uses Pythia-70M and optimizes next-token cross-entropy for the answer letter. Rank-8 LoRA updates query, key and value projections. Final epoch loss increased relative to epoch four. A larger study should add a validation split for checkpoint selection. These results describe a narrow task.
+
+## 03 · [Regression and generation evaluation](docs/evaluation.png)
+
+    .venv/bin/python -m evals.bench
+    .venv/bin/python -m evals.bench --free
+    .venv/bin/python -m evals.bench --generate
+
+The first command checks routing, tool calls and expected answer substrings. The other commands also record free-form and constrained drafts respectively. See results/free.json and results/benchmark.json for paired results. Refresh the dashboard after rerunning. Saved evaluation latency includes initial model loading on first use and excludes MCP startup.
+
+All 12 fixed regression cases passed the three deterministic checks. Two abstained. Of the ten remaining cases, zero free-form drafts and all ten constrained drafts matched every source line. Exact matching rejects paraphrases and is guaranteed by construction for the constrained writer. It does not measure semantic truth. The small fixture overlaps training vocabulary.
+
+## Python practice
+
+Start with [the recall exercises](practice/README.md). The reference solutions have separate tests.
