@@ -70,6 +70,24 @@ The first command checks routing, tool calls and expected answer substrings. The
 
 All 12 fixed regression cases passed the three deterministic checks. Two abstained. Of the ten remaining cases, zero free-form drafts and all ten constrained drafts matched every source line. Exact matching rejects paraphrases and is guaranteed by construction for the constrained writer. It does not measure semantic truth. The small fixture overlaps training vocabulary.
 
+## 04 · Coding-agent harness
+
+`harness/` lets an agent read, edit and test a small Python project inside a workspace.
+
+- **Tools:** `read_file`, `write_file`, `list_files`, `run_tests`, `finish`. Every call is checked against a JSON schema before it runs.
+- **Sandbox:** paths are confined to the workspace, commands are allowlisted (`python -m unittest` only), and each run has a 10-second timeout, a CPU limit and a file-size limit. On macOS the memory limit is not enforced. This is process isolation, not a container.
+- **Grading:** `finish` only counts if the locked tests pass. The agent cannot change them.
+- **Failure labels:** `harness` (a bug in this code), `model` (invalid action or a premature finish), `runtime` (API failure or step budget), `product` (sandbox limit hit on a legitimate call).
+- **Traces:** each run writes one JSON line per step to `results/harness/`.
+- **Ablations:** `python -m harness.ablate` runs each fixture under four strategies (tool set and step budget) and reports solve rate, labels, median latency and tokens.
+
+```sh
+.venv/bin/python -m harness.ablate --policy scripted     # checks the pipeline, no model
+ANTHROPIC_API_KEY=... .venv/bin/python -m harness.ablate --policy anthropic --repeats 3
+```
+
+The scripted policy replays a known fix, so its results show that the pipeline works. They say nothing about model quality. Model results need the Anthropic run. Three fixtures are small, so treat solve-rate differences as a starting point, not a verdict.
+
 ## Python practice
 
 Start with [the recall exercises](practice/README.md). The reference solutions have separate tests.

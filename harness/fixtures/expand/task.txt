@@ -1,0 +1,1 @@
+target.py defines expand(spec), which turns a spec such as "1-3,5" into a list of integers. Both ends of a range are inclusive, but the current code drops the last value of each range. Fix target.py so every test in test_code.py passes. Do not edit test_code.py.
