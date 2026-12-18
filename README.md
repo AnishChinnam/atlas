@@ -1,5 +1,26 @@
 # Atlas
 
+[240-prompt study](docs/study.md) · [Watch the demo](docs/demo.gif)
+
+<details>
+<summary>Architecture and recorded walkthrough</summary>
+
+```mermaid
+flowchart LR
+Question --> Planner --> Workers --> MCP
+MCP --> BM25
+MCP --> Metrics
+BM25 --> Evidence
+Metrics --> Evidence
+Evidence --> Draft --> Evaluator
+Evaluator -->|Revise| Draft
+Evaluator -->|Accept| Answer
+```
+
+![Sample workflow](docs/demo.gif)
+
+</details>
+
 **[Explore the evaluation demo](https://anishchinnam.github.io/atlas/)**
 
 Replay 12 saved cases from the three-tool baseline and compare the base and fine-tuned models on 18 prompts. The six-tool agent runs locally. Build the static preview with `python3 scripts/build_demo.py` and serve `site/`.
