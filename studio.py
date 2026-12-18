@@ -16,6 +16,14 @@ async def index(request):
     return FileResponse("ui/index.html", headers={"Cache-Control": "no-store"})
 
 
+async def icon(request):
+    return FileResponse("web/public/atlas.svg")
+
+
+async def appearance(request):
+    return FileResponse("web/public/appearance.js", media_type="text/javascript")
+
+
 async def reports(request):
     return JSONResponse(
         {
@@ -86,7 +94,12 @@ async def interact(request):
 
 
 app = Starlette(
-    routes=[Route("/", index), Route("/data", reports)]
+    routes=[
+        Route("/", index),
+        Route("/data", reports),
+        Route("/atlas/appearance.js", appearance),
+        Route("/atlas/atlas.svg", icon),
+    ]
     + [
         Route("/" + path, interact, methods=["POST"])
         for path in ("ask", "forget", "context")

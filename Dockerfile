@@ -18,6 +18,7 @@ COPY ui/ ui/
 COPY scripts/build_demo.py scripts/
 COPY workspace.py studio.py ./
 COPY --from=ui /ui/out web/out
+COPY web/public/appearance.js web/public/atlas.svg web/public/
 RUN python scripts/build_demo.py
 USER atlas
 EXPOSE 8770
