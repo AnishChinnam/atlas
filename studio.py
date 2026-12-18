@@ -7,6 +7,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from agent.engine import investigate, ROLES
 from agent.run import connect
 from agent.memory import Memory
+from agent import controls
 
 memory = Memory()
 gate = asyncio.Lock()
@@ -76,18 +77,29 @@ async def interact(request):
                 else "Simulated data",
             }
         else:
+            if os.getenv("ATLAS_PULSE_DB"):
+                return JSONResponse(
+                    {"error": "Use the authenticated workspace for live data."}, 403
+                )
+            limits = controls.Limits.server()
+            meter = controls.Meter(limits, controls.price())
+            token = controls.current.set(meter)
             try:
-                async with asyncio.timeout(90):
+                controls.screen(q, question=True)
+                async with asyncio.timeout(limits.seconds):
                     async with connect() as session:
                         data = await investigate(session, q, memory, key)
             except Exception:
-                logging.exception("Analysis interrupted")
+                logging.warning("Lab investigation blocked: %s", meter.id)
                 return JSONResponse(
                     {
                         "error": "Analysis stopped. Check the local models and tool server."
                     },
                     503,
                 )
+            finally:
+                meter.closed = True
+                controls.current.reset(token)
     resp = JSONResponse(data, headers={"Cache-Control": "no-store"})
     resp.set_cookie("atlas", key, httponly=True, samesite="strict", max_age=604800)
     return resp

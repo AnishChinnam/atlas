@@ -22,19 +22,29 @@ def observations(service: str) -> dict:
         return json.loads((root / "metrics.json").read_text())[service]
     path = Path(location).resolve()
     now = datetime.now(timezone.utc)
-    db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=2)
+    db = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=1)
     try:
+        enabled = (
+            " AND enabled=1"
+            if any(
+                col[1] == "enabled" for col in db.execute("pragma table_info(monitors)")
+            )
+            else ""
+        )
         rows = db.execute(
-            "SELECT id FROM monitors WHERE lower(name) IN (?, ?)",
+            "SELECT id FROM monitors WHERE lower(name) IN (?, ?)" + enabled,
             (service, service + " service"),
         ).fetchall()
         if len(rows) != 1:
             raise ValueError("No unique monitor")
-        count, failed = db.execute(
-            "SELECT count(*),sum(case when ok=0 then 1 else 0 end) FROM checks WHERE monitor_id=? AND julianday(checked_at) BETWEEN julianday(?) AND julianday(?)",
+        count, failed, newest, valid = db.execute(
+            "SELECT count(*),sum(case when ok=0 then 1 else 0 end), max(julianday(checked_at)), sum(case when ok in (0,1) then 1 else 0 end) FROM checks WHERE monitor_id=? AND julianday(checked_at) BETWEEN julianday(?) AND julianday(?)",
             (rows[0][0], (now - timedelta(minutes=10)).isoformat(), now.isoformat()),
         ).fetchone()
-        if not count:
+        cutoff = db.execute(
+            "select julianday(?)", ((now - timedelta(minutes=3)).isoformat(),)
+        ).fetchone()[0]
+        if not count or valid != count or newest < cutoff:
             raise ValueError("No observations")
         return dict(failed=failed, requests=count)
     finally:

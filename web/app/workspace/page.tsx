@@ -16,16 +16,26 @@ import {
   Network,
   Check,
   LoaderCircle,
-  MessageSquare,
+  Activity,
+  SlidersHorizontal,
   ArrowUpRight,
   Paperclip,
   History,
   ArrowLeft,
 } from "lucide-react";
+import {
+  Budget,
+  Operations,
+  Usage,
+  type Diagnostic,
+  type Limits,
+} from "./operations";
 import saved from "./replays.json";
 
 type Item = { id: string; name?: string; title?: string };
 type State = {
+  limits?: Limits;
+  rate?: number;
   user: string | null;
   models: boolean;
   source: string;
@@ -44,6 +54,8 @@ type Tool = {
 };
 type Step = { id: string; worker: string; needs: string[] };
 type Run = {
+  trace?: Diagnostic;
+  evaluation?: { matched?: number; verdict: string };
   question: string;
   answer: string;
   events: Tool[];
@@ -218,6 +230,7 @@ export default function Home() {
   const entry = useRef<HTMLTextAreaElement>(null),
     bottom = useRef<HTMLDivElement>(null),
     dialog = useRef<HTMLDialogElement>(null);
+  const [limits, setLimits] = useState<Limits>();
   const active = runs.length > 0 || !!current;
   const returnKey = "atlas:lab-return";
   function rememberWorkspace(e: React.MouseEvent<HTMLAnchorElement>) {
@@ -373,6 +386,7 @@ export default function Home() {
         const response = await request("run", {
           q: question,
           thread: tid,
+          limits,
           library,
         });
         const reader = response
@@ -443,7 +457,16 @@ export default function Home() {
       await refresh();
     });
   }
-  const notice = error && <p role="alert">{error}</p>;
+  const notice = error && (
+    <div role="alert">
+      {error}
+      {error.includes("Trace ") && (
+        <button onClick={() => panel("operations")}>
+          Inspect failure <ArrowUpRight />
+        </button>
+      )}
+    </div>
+  );
   const prompts = (
     <div className="prompts">
       {examples.map((r, i) => (
@@ -513,7 +536,18 @@ export default function Home() {
           <option value="library">Private library</option>
         </select>
         <button
-          className="send ml-auto"
+          className="limits ml-auto"
+          type="button"
+          aria-label="Run limits"
+          disabled={!state.limits || busy}
+          onClick={() => panel("limits")}
+          title="Run limits"
+        >
+          <SlidersHorizontal />
+          {limits ? <span>{limits.calls} calls</span> : <span>Limits</span>}
+        </button>
+        <button
+          className="send"
           disabled={!q.trim() || busy || !ready}
           aria-label="Send question"
         >
@@ -552,6 +586,13 @@ export default function Home() {
             Library <small className="ml-auto">{state.files.length}</small>
           </button>
         )}
+        <button
+          disabled={busy}
+          onClick={() => panel(replay || state.user ? "operations" : "login")}
+        >
+          <Activity />
+          Operations
+        </button>
         <a onClick={rememberWorkspace} href={replay ? "/atlas/" : "/lab"}>
           <ChartNoAxesCombined />
           Evaluation lab <ArrowUpRight className="ml-auto" />
@@ -739,6 +780,17 @@ export default function Home() {
                             ? " · " + (r.ms / 1000).toFixed(1) + " s"
                             : ""}
                         </div>
+                        {r.trace && (
+                          <>
+                            <Usage trace={r.trace} />
+                            {r.evaluation?.verdict === "pass" && (
+                              <small>
+                                Evidence check passed · {r.evaluation.matched}{" "}
+                                matched
+                              </small>
+                            )}
+                          </>
+                        )}
                         <Evidence run={r} />
                       </>
                     ) : (
@@ -771,11 +823,28 @@ export default function Home() {
           </div>
         )}
       </main>
-      <dialog ref={dialog} onCancel={() => popup("")}>
+      <dialog
+        aria-label={modal || "Atlas"}
+        className={modal === "operations" ? "operations-window" : ""}
+        ref={dialog}
+        onCancel={() => popup("")}
+      >
         <button className="close" aria-label="Close" onClick={() => popup("")}>
           <X />
         </button>
-        {modal === "library" ? (
+        {modal === "operations" ? (
+          <Operations replay={replay} />
+        ) : modal === "limits" && state.limits ? (
+          <Budget
+            max={state.limits}
+            limits={limits}
+            rate={state.rate || 0}
+            apply={(l) => {
+              setLimits(l);
+              popup("");
+            }}
+          />
+        ) : modal === "library" ? (
           <>
             <h2>Private library</h2>
             <p>

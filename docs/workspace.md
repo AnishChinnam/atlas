@@ -1,5 +1,7 @@
 # Investigation workspace
 
+See [Operations and safety](operations.md) for limits, trace retention and monitoring. Configuring a live PulseCheck feed disables registration and requires an operator allowlist.
+
 Atlas runs locally at http://127.0.0.1:8770. The [public demonstration](https://anishchinnam.github.io/atlas/workspace/) replays three saved runs against synthetic data. It has no sign-in form or upload service for visitors.
 
 ## Appearance
@@ -34,7 +36,7 @@ flowchart TD
 
 A single process serializes model execution. The browser receives events for planning, tool starts and results, review and completion. Only a finished run is committed. Partial model text is never presented as verified. Evidence review checks completeness against claim IDs. It cannot establish that an upstream source is correct.
 
-The default store is `.state/workspace.db`. Accounts use Argon2id hashes, hashed random session identifiers and HTTP-only SameSite cookies with a seven-day lifetime. Files and history are plaintext on the server. Keep the service on loopback and use sample data. The original lab is separate from account history. Account creation is open, and there is no tenant administration or hosted-service hardening.
+The default store is `.state/workspace.db`. Accounts use Argon2id hashes, hashed random session identifiers and HTTP-only SameSite cookies with a seven-day lifetime. Files and history are plaintext on the server. Keep the service on loopback and use sample data. The original lab is separate from account history. By default, account creation is open, and there is no tenant administration or hosted-service hardening.
 
 Library queries build an in-memory SQLite FTS5 index from the signed-in user's files (20 files maximum, 256 KiB each). The top three passages are returned with filenames and passage IDs. When local weights are present, Qwen selects the lead passage. Uploaded text never changes tool permissions or incident thresholds. Rebuilding the index avoids stale data after deletion at the cost of query time. This is extractive search, with no semantic embeddings or unrestricted generation.
 

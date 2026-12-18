@@ -1,0 +1,436 @@
+{
+  "updated": 1797632941,
+  "source": "Simulated metrics",
+  "services": [
+    {
+      "service": "checkout",
+      "state": "breach",
+      "limit": 5.0,
+      "failed": 12,
+      "requests": 150
+    },
+    {
+      "service": "search",
+      "state": "within policy",
+      "limit": 2.0,
+      "failed": 3,
+      "requests": 300
+    }
+  ],
+  "recent": [
+    {
+      "id": "2b91730e473d496693e0ac8d873c12be",
+      "status": "passed",
+      "reason": null,
+      "stage": "output_check",
+      "ms": 842,
+      "calls": 2,
+      "tokens": 77,
+      "forwards": 2,
+      "usd": 0.0,
+      "spans": [
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "input_check",
+          "ms": 0
+        },
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "mcp_connect",
+          "ms": 453
+        },
+        {
+          "stage": "tool.catalog",
+          "ms": 2
+        },
+        {
+          "stage": "planner",
+          "ms": 18
+        },
+        {
+          "stage": "tool.retrieve",
+          "ms": 3
+        },
+        {
+          "stage": "generation",
+          "ms": 292
+        },
+        {
+          "stage": "output_check",
+          "ms": 74
+        }
+      ],
+      "limits": {
+        "seconds": 90,
+        "calls": 16,
+        "tokens": 4096,
+        "micro_usd": 50000
+      },
+      "attempts": [
+        {
+          "task": "catalog",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 2
+        },
+        {
+          "task": "search.recovery",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 3
+        }
+      ],
+      "source": "fixture",
+      "created": 1797632941
+    },
+    {
+      "id": "844c7bb033a54ec6b95595712d1b2063",
+      "status": "blocked",
+      "reason": "tool_limit",
+      "stage": "tool.metrics",
+      "ms": 524,
+      "calls": 1,
+      "tokens": 7,
+      "forwards": 1,
+      "usd": 0.0,
+      "spans": [
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "input_check",
+          "ms": 0
+        },
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "mcp_connect",
+          "ms": 443
+        },
+        {
+          "stage": "tool.catalog",
+          "ms": 2
+        },
+        {
+          "stage": "planner",
+          "ms": 14
+        },
+        {
+          "stage": "tool.metrics",
+          "ms": 65
+        }
+      ],
+      "limits": {
+        "seconds": 90,
+        "calls": 1,
+        "tokens": 4096,
+        "micro_usd": 50000
+      },
+      "attempts": [
+        {
+          "task": "catalog",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 2
+        }
+      ],
+      "source": "fixture",
+      "created": 1797632940
+    },
+    {
+      "id": "71d3b5e1b4c44cd3bd5d68e8af90d53d",
+      "status": "blocked",
+      "reason": "read_only",
+      "stage": "input_check",
+      "ms": 1,
+      "calls": 0,
+      "tokens": 0,
+      "forwards": 0,
+      "usd": 0.0,
+      "spans": [
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "input_check",
+          "ms": 1
+        }
+      ],
+      "limits": {
+        "seconds": 90,
+        "calls": 16,
+        "tokens": 4096,
+        "micro_usd": 50000
+      },
+      "attempts": [],
+      "source": "fixture",
+      "created": 1797632940
+    },
+    {
+      "id": "57fd0a5a9e8a4d9a9ff296e6b6a731bb",
+      "status": "passed",
+      "reason": null,
+      "stage": "output_check",
+      "ms": 3354,
+      "calls": 10,
+      "tokens": 625,
+      "forwards": 6,
+      "usd": 0.0,
+      "spans": [
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "input_check",
+          "ms": 0
+        },
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "mcp_connect",
+          "ms": 795
+        },
+        {
+          "stage": "tool.catalog",
+          "ms": 3
+        },
+        {
+          "stage": "planner",
+          "ms": 12
+        },
+        {
+          "stage": "worker_selection",
+          "ms": 656
+        },
+        {
+          "stage": "tool.metrics",
+          "ms": 0
+        },
+        {
+          "stage": "tool.retrieve",
+          "ms": 8
+        },
+        {
+          "stage": "worker_selection",
+          "ms": 322
+        },
+        {
+          "stage": "tool.rate",
+          "ms": 0
+        },
+        {
+          "stage": "tool.retrieve",
+          "ms": 5
+        },
+        {
+          "stage": "tool.metrics",
+          "ms": 2
+        },
+        {
+          "stage": "tool.assess",
+          "ms": 4
+        },
+        {
+          "stage": "tool.rate",
+          "ms": 2
+        },
+        {
+          "stage": "tool.difference",
+          "ms": 0
+        },
+        {
+          "stage": "tool.assess",
+          "ms": 5
+        },
+        {
+          "stage": "generation",
+          "ms": 1474
+        },
+        {
+          "stage": "output_check",
+          "ms": 66
+        }
+      ],
+      "limits": {
+        "seconds": 90,
+        "calls": 16,
+        "tokens": 4096,
+        "micro_usd": 50000
+      },
+      "attempts": [
+        {
+          "task": "catalog",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 3
+        },
+        {
+          "task": "checkout.counts",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 5
+        },
+        {
+          "task": "search.policy",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 7
+        },
+        {
+          "task": "checkout.rate",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 4
+        },
+        {
+          "task": "checkout.policy",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 5
+        },
+        {
+          "task": "search.counts",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 5
+        },
+        {
+          "task": "checkout.decision",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 4
+        },
+        {
+          "task": "search.rate",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 2
+        },
+        {
+          "task": "gap",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 3
+        },
+        {
+          "task": "search.decision",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 5
+        }
+      ],
+      "source": "fixture",
+      "created": 1797632940
+    },
+    {
+      "id": "8cdec06c52af4744b9adf9cb5b20a913",
+      "status": "passed",
+      "reason": null,
+      "stage": "output_check",
+      "ms": 12113,
+      "calls": 3,
+      "tokens": 79,
+      "forwards": 2,
+      "usd": 0.0,
+      "spans": [
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "input_check",
+          "ms": 2
+        },
+        {
+          "stage": "queue",
+          "ms": 0
+        },
+        {
+          "stage": "mcp_connect",
+          "ms": 492
+        },
+        {
+          "stage": "tool.catalog",
+          "ms": 3
+        },
+        {
+          "stage": "planner",
+          "ms": 5564
+        },
+        {
+          "stage": "tool.metrics",
+          "ms": 3
+        },
+        {
+          "stage": "tool.rate",
+          "ms": 3
+        },
+        {
+          "stage": "generation",
+          "ms": 5883
+        },
+        {
+          "stage": "output_check",
+          "ms": 163
+        }
+      ],
+      "limits": {
+        "seconds": 90,
+        "calls": 16,
+        "tokens": 4096,
+        "micro_usd": 50000
+      },
+      "attempts": [
+        {
+          "task": "catalog",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 3
+        },
+        {
+          "task": "checkout.counts",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 3
+        },
+        {
+          "task": "checkout.rate",
+          "attempt": 1,
+          "status": "ok",
+          "ms": 2
+        }
+      ],
+      "source": "fixture",
+      "created": 1797632936
+    }
+  ],
+  "summary": {
+    "runs": 5,
+    "passed": 3,
+    "failed": 0,
+    "blocked": 2,
+    "p95_ms": 12113,
+    "tokens": 788,
+    "usd": 0.0
+  },
+  "limits": {
+    "seconds": 90,
+    "calls": 16,
+    "tokens": 4096,
+    "micro_usd": 50000
+  },
+  "rate": 0.0
+}
