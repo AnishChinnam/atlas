@@ -1,4 +1,5 @@
 from agent.verify import check
+from agent.controls import forward
 import os, asyncio, sys, json, re, time
 from contextlib import asynccontextmanager
 from functools import lru_cache
@@ -122,7 +123,7 @@ def constrained(q, answer):
         tok.encode(chr(65 + i), add_special_tokens=False)[0] for i in range(len(lines))
     ]
     with torch.no_grad():
-        logits = model(**tok(prompt, return_tensors="pt")).logits[0, -1, ids]
+        logits = forward(model, tok(prompt, return_tensors="pt")).logits[0, -1, ids]
     first = lines.pop(int(logits.argmax()))
     return "\n".join([first, *lines])
 

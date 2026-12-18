@@ -2,6 +2,8 @@
 
 [Open the interactive workspace demo](https://anishchinnam.github.io/atlas/workspace/) · [Setup and architecture](docs/workspace.md)
 
+[Operations and safety](docs/operations.md) · Inspect failed runs, check answers against evidence, set per-run limits and monitor PulseCheck services.
+
 Investigate a service incident, inspect every MCP tool call and revisit the evidence in a saved conversation. The local app combines a Next.js and TypeScript frontend with a FastAPI server, account-scoped document search and streamed agent activity.
 
 ![Atlas investigation workspace](docs/investigate.png)

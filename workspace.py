@@ -9,6 +9,7 @@ import re
 import secrets
 import time
 from contextlib import suppress
+from dataclasses import asdict
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -18,6 +19,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import (
     HTMLResponse,
     JSONResponse,
+    PlainTextResponse,
     RedirectResponse,
     StreamingResponse,
 )
@@ -26,6 +28,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import IntegrityError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from agent import controls, operations
 from agent.engine import investigate
 from agent.library import search
 from agent.run import connect, constrained
@@ -73,6 +76,8 @@ class Extract:
 
 
 def create(url=None, *, use_models=None):
+    ceiling = controls.Limits.server()
+    rate = controls.price()
     engine = create_engine(
         url or os.getenv("DATABASE_URL", "sqlite:///.state/workspace.db"),
         pool_pre_ping=True,
@@ -84,6 +89,7 @@ def create(url=None, *, use_models=None):
             "threads": "id text primary key, owner text, title text, updated bigint",
             "runs": "id text primary key, thread text references threads(id), created bigint, payload text",
             "files": "id text primary key, owner text, name text, body text, unique(owner,name)",
+            "telemetry": "id text primary key, owner text, created bigint, data text",
             "attempts": "ip text, stamp bigint",
         }.items():
             query(db, f"create table if not exists {table} ({columns})")
@@ -93,6 +99,10 @@ def create(url=None, *, use_models=None):
             ("sessions", "expires"),
         ]:
             query(db, f"create index if not exists {table}_{col} on {table}({col})")
+        query(
+            db,
+            "create index if not exists trace_owner_time on telemetry(owner,created)",
+        )
     cache = None
     if os.getenv("REDIS_URL"):
         import redis
@@ -147,6 +157,8 @@ def create(url=None, *, use_models=None):
             user = owner(req, db, False)
             return dict(
                 user=user,
+                limits=asdict(ceiling),
+                rate=float(rate),
                 models=models,
                 source="PulseCheck"
                 if os.getenv("ATLAS_PULSE_DB")
@@ -164,6 +176,65 @@ def create(url=None, *, use_models=None):
                 if user
                 else [],
             )
+
+    def record(db, user, trace):
+        trace["created"] = int(time.time())
+        query(
+            db,
+            "insert into telemetry values (:id,:u,:n,:d)",
+            id=trace["id"],
+            u=user,
+            n=time.time_ns(),
+            d=json.dumps(trace),
+        )
+        query(
+            db,
+            "delete from telemetry where owner=:u and id not in (select id from telemetry where owner=:u order by created desc limit 200)",
+            u=user,
+        )
+
+    def require_feed_access(user):
+        if os.getenv("ATLAS_PULSE_DB") and user not in os.getenv(
+            "ATLAS_OPERATORS", ""
+        ).split(","):
+            fail(403, "Live monitoring requires an authorized operator.")
+
+    def read_report(user):
+        with engine.begin() as db:
+            data = query(
+                db,
+                "select data from telemetry where owner=:u order by created desc limit 100",
+                u=user,
+            )
+        report = operations.snapshot([json.loads(r["data"]) for r in data])
+        report.update(limits=asdict(ceiling), rate=float(rate))
+        return report
+
+    @app.get("/api/operations")
+    def operations_view(req: Request):
+        with engine.begin() as db:
+            user = owner(req, db)
+        require_feed_access(user)
+        return read_report(user)
+
+    @app.get("/api/metrics")
+    def metrics(req: Request):
+        key = os.getenv("ATLAS_SCRAPE_TOKEN", "")
+        account = os.getenv("ATLAS_SCRAPE_USER", "")
+        if (
+            len(key) < 32
+            or not account
+            or not secrets.compare_digest(
+                req.headers.get("authorization", "").encode(),
+                ("Bearer " + key).encode(),
+            )
+        ):
+            fail(403, "Scraper access disabled or unauthorized.")
+        require_feed_access(account)
+        return PlainTextResponse(
+            operations.prometheus(read_report(account)),
+            media_type="text/plain; version=0.0.4",
+        )
 
     @app.post("/api/auth/{action}")
     async def auth(action: str, req: Request, data: dict):
@@ -203,6 +274,11 @@ def create(url=None, *, use_models=None):
                 )[0]["n"]
         if count > 12:
             fail(429, "Too many attempts. Wait one minute.")
+        if action == "register" and os.getenv("ATLAS_PULSE_DB"):
+            fail(
+                403,
+                "New registrations are disabled when live monitoring is configured.",
+            )
         if action == "register":
             hashed = await asyncio.to_thread(passwords.hash, pw)
             try:
@@ -256,6 +332,14 @@ def create(url=None, *, use_models=None):
             fail(400, "Expected UTF-8 text.")
         if not body or "\x00" in body or len(body.encode()) > 262144:
             fail(400, "Choose a text file up to 256 KB.")
+        try:
+            controls.screen(name)
+            controls.screen(body)
+        except controls.Stop:
+            fail(
+                422,
+                "File blocked. Remove credentials, hidden control characters or instruction overrides.",
+            )
         try:
             with engine.begin() as db:
                 user = owner(req, db)
@@ -313,12 +397,18 @@ def create(url=None, *, use_models=None):
         if not isinstance(q, str) or not 0 < len(q.strip()) <= 400:
             fail(400, "Enter a question up to 400 characters.")
         q = q.strip()
+        try:
+            limits = ceiling.tighten(data.get("limits", {}))
+        except ValueError:
+            fail(400, "Choose limits within the server ceilings.")
         tid = data.get("thread") or uid()
-        if not isinstance(tid, str) or len(tid) > 64:
+        if not isinstance(tid, str) or not re.fullmatch("[a-f0-9]{48}", tid):
             fail(400, "Invalid thread.")
         library = data.get("library") is True
         with engine.begin() as db:
             user = owner(req, db)
+            if not library:
+                require_feed_access(user)
             memory = History(history(db, user, tid) if data.get("thread") else [])
             files = (
                 query(
@@ -334,13 +424,37 @@ def create(url=None, *, use_models=None):
 
         async def stream():
             queue = asyncio.Queue()
+            meter = controls.Meter(limits, rate)
+            attempts = []
+
+            def trace(status, reason=None):
+                report = meter.report(status, reason)
+                report["attempts"] = attempts
+                report["source"] = (
+                    "library"
+                    if library
+                    else ("pulsecheck" if os.getenv("ATLAS_PULSE_DB") else "fixture")
+                )
+                return report
 
             def emit(kind, value):
+                if kind == "tool":
+                    attempts.append(
+                        {k: value[k] for k in ("task", "attempt", "status", "ms")}
+                    )
                 queue.put_nowait(dict(kind=kind, value=value))
 
             async def work():
+                token = controls.current.set(meter)
                 try:
-                    async with asyncio.timeout(150), gate:
+                    meter.stage("input_check")
+                    controls.screen(q, question=True)
+                    if not library and not re.search(r"[a-zA-Z]", q):
+                        raise controls.Stop("unsupported_input")
+                    meter.stage("queue")
+                    async with asyncio.timeout(limits.seconds), gate:
+                        meter.check()
+                        meter.stage("retrieval" if library else "mcp_connect")
                         emit(
                             "phase",
                             "Searching private documents"
@@ -351,13 +465,22 @@ def create(url=None, *, use_models=None):
                             hits = await asyncio.to_thread(
                                 search, [(f["name"], f["body"]) for f in files], q
                             )
+                            for h in hits:
+                                controls.screen(h["text"])
+                                controls.screen(h["source"])
+                            meter.stage("ranking")
                             emit("review", [h["source"] for h in hits])
                             answer = "\n".join(
                                 h["text"] + " [" + h["source"] + "]" for h in hits
                             )
+                            expected = answer.splitlines()
                             if models and len(hits) > 1:
                                 answer = await asyncio.to_thread(constrained, q, answer)
+                            meter.stage("output_check")
                             result = dict(
+                                evaluation=controls.check_answer(answer, expected)
+                                if hits
+                                else {"verdict": "abstain"},
                                 question=q,
                                 answer=answer
                                 or "No matching passages. Try a term from your file.",
@@ -381,10 +504,29 @@ def create(url=None, *, use_models=None):
                                 result = await investigate(
                                     session, q, memory, tid, emit=emit, **opts
                                 )
+                        meter.check()
+                        if result["status"] == "blocked":
+                            raise controls.Stop(
+                                result.get("reason", "validation_failed")
+                            )
+                        if (
+                            result["status"] in ("verified", "excerpts")
+                            and result.get("evaluation", {}).get("verdict") != "pass"
+                        ):
+                            raise controls.Stop("evidence_mismatch")
                         result["memory"] = memory.state
+                        result.setdefault("evaluation", {"verdict": "abstain"})
+                        report = trace(
+                            "passed"
+                            if result["evaluation"]["verdict"] == "pass"
+                            else "abstained"
+                        )
+                        result["trace"] = report
+                        result["ms"] = report["ms"]
                         with engine.begin() as db:
                             if owner(req, db) != user:
                                 fail(403, "Session expired.")
+                            record(db, user, report)
                             now = time.time_ns()
                             if not data.get("thread"):
                                 query(
@@ -412,15 +554,44 @@ def create(url=None, *, use_models=None):
                                 p=json.dumps(result),
                             )
                         emit("done", dict(thread=tid, result=result))
-                except Exception:
-                    logging.exception("Workspace execution failed")
-                    emit("error", "Run interrupted. Check the server and retry.")
+                except (Exception, asyncio.CancelledError) as exc:
+                    reason = controls.failure(exc)
+                    status = (
+                        "failed"
+                        if reason
+                        in (
+                            "deadline",
+                            "runtime_error",
+                            "tool_timeout",
+                            "unavailable",
+                            "cancelled",
+                            "validation_failed",
+                        )
+                        else "blocked"
+                    )
+                    report = trace(status, reason)
+                    try:
+                        with engine.begin() as db:
+                            record(db, user, report)
+                    except Exception:
+                        logging.error("Trace storage unavailable for %s", meter.id)
+                    if isinstance(exc, asyncio.CancelledError):
+                        raise
+                    emit("failure", report)
+                    emit(
+                        "error",
+                        f"Run {status} at {report['stage']}: {reason.replace('_', ' ')}. Trace {meter.id[:10]}.",
+                    )
                 finally:
+                    controls.current.reset(token)
                     queue.put_nowait(None)
 
             task = asyncio.create_task(work())
             try:
-                yield '{"kind":"phase","value":"Queued"}\n'
+                yield (
+                    json.dumps({"kind": "phase", "value": "Queued · " + meter.id[:10]})
+                    + "\n"
+                )
                 while (message := await queue.get()) is not None:
                     yield json.dumps(message) + "\n"
             finally:

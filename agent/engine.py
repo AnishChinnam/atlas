@@ -5,6 +5,8 @@ from dataclasses import dataclass, asdict
 from decimal import Decimal
 from jsonschema import Draft202012Validator
 from agent.run import router, writer
+from agent import controls
+from agent.functions import root, catalog
 
 ROLES = {
     "catalog": "Coordinator",
@@ -191,8 +193,8 @@ def model_route(q):
     with torch.inference_mode():
         return classes[
             int(
-                model(
-                    **tok(q, return_tensors="pt", max_length=128, truncation=True)
+                controls.forward(
+                    model, tok(q, return_tensors="pt", max_length=128, truncation=True)
                 ).logits.argmax()
             )
         ]
@@ -222,7 +224,9 @@ def choose(q, options):
     ]
     with torch.inference_mode():
         return int(
-            model(**tok(prompt, return_tensors="pt")).logits[0, -1, ids].argmax()
+            controls.forward(model, tok(prompt, return_tensors="pt"))
+            .logits[0, -1, ids]
+            .argmax()
         )
 
 
@@ -254,10 +258,21 @@ def validate(t, args, out):
     if type(out) != dict or len(json.dumps(out)) > 2048:
         raise Rejected("Malformed response")
     f = t.function
+    fields = {
+        "catalog": {"services"},
+        "retrieve": {"text", "source"},
+        "metrics": {"failed", "requests"},
+        "rate": {"percent"},
+        "assess": {"escalate"},
+        "difference": {"points"},
+    }
+    if set(out) != fields.get(f):
+        raise Rejected("Unexpected output fields")
     if f == "catalog":
         v = out.get("services")
         ok = (
             isinstance(v, list)
+            and v == catalog()["services"]
             and 0 < len(v) <= 8
             and all(isinstance(x, str) and re.fullmatch("[a-z]{1,30}", x) for x in v)
         )
@@ -265,6 +280,14 @@ def validate(t, args, out):
         ok = out.get("source", "").startswith(t.service + ".md#") and out.get(
             "text", ""
         ).lower().startswith(t.service + " " + t.topic + ".")
+        if ok:
+            expected = (root / (t.service + ".md")).read_text().strip().split("\n\n")
+            ok = any(
+                out == dict(source=f"{t.service}.md#{i}", text=line)
+                for i, line in enumerate(expected, 1)
+            )
+            if ok:
+                controls.screen(out["text"])
     elif f == "metrics":
         ok = (
             set(out) == {"failed", "requests"}
@@ -305,6 +328,9 @@ class Tools:
         if not Draft202012Validator(schema).is_valid(args):
             raise Rejected("Invalid arguments")
         for attempt in (1, 2):
+            meter = controls.current.get()
+            if meter:
+                meter.tool(t.function)
             self.calls += 1
             if self.calls > 24:
                 raise Rejected("Call budget exceeded")
@@ -372,6 +398,7 @@ async def execute(q, tasks, bus, select):
             idx = 0
             if len(ready) > 1:
                 options = [t.function + json.dumps(a) for t, a in zip(ready, args)]
+                controls.phase("worker_selection")
                 idx = await asyncio.to_thread(select, q, options)
             batch.append((worker, ready[idx], args[idx]))
         if not batch:
@@ -481,6 +508,7 @@ async def investigate(
         services = (await bus.call(Task("catalog", "catalog"), {}))["services"]
         if len(services) > 2:
             raise Rejected("Service budget exceeded")
+        controls.phase("planner")
         raw = await asyncio.to_thread(route, q)
         tasks, targets, topics, inherited = decompose(q, services, history, raw)
         response.update(
@@ -504,15 +532,27 @@ async def investigate(
             claims = facts(tasks, results)
             if emit:
                 emit("review", list(claims))
+            controls.phase("generation")
             answer, rounds = await reflect(q, claims, generator or Generator())
+            controls.phase("output_check")
+            evaluation = controls.check_answer(answer, claims.values())
             response.update(
-                answer=answer, rounds=rounds, status="verified", results=results
+                evaluation=evaluation,
+                answer=answer,
+                rounds=rounds,
+                status="verified",
+                results=results,
             )
             memory.save(key, dict(services=targets, topics=topics))
             response["context"]["turns"] = min(8, len(history) + 1)
     except Rejected as exc:
         response.update(
             status="blocked",
+            reason="tool_timeout"
+            if "timed out" in str(exc)
+            else (
+                "unavailable" if "provide evidence" in str(exc) else "validation_failed"
+            ),
             answer=str(exc) + ". No decision issued. Check the inputs and retry.",
         )
     response["ms"] = round((time.monotonic() - started) * 1000)

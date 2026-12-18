@@ -1,0 +1,18 @@
+groups:
+  - name: atlas
+    rules:
+      - alert: AtlasScrapeFailed
+        expr: up{job="atlas"} == 0
+        for: 2m
+        annotations:
+          summary: 'Check Atlas availability and scraper credentials on {{ $labels.instance }}'
+      - alert: AtlasMissingFeed
+        expr: (atlas_observations_available{job="atlas",source="pulsecheck"} == 0) or (up{job="atlas"} == 1 unless on(instance) atlas_observations_available{job="atlas",source="pulsecheck"})
+        for: 2m
+        annotations:
+          summary: 'Check the PulseCheck feed on {{ $labels.instance }}'
+      - alert: AtlasPolicyBreach
+        expr: atlas_policy_breach{job="atlas",source="pulsecheck"} == 1
+        for: 1m
+        annotations:
+          summary: '{{ $labels.service }} exceeds its runbook failure threshold'
