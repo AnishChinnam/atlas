@@ -127,3 +127,11 @@ class WorkspaceTests(unittest.TestCase):
         self.run_question(q="What is the search failure rate?", thread=first["thread"])
         latest = self.run_question(q="What about its recovery?", thread=first["thread"])
         self.assertIn("Search recovery", latest[-1]["value"]["result"]["answer"])
+
+    def test_lab_has_a_direct_return_route(self):
+        page = self.client.get("/lab")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('class="return-link" href="/atlas/workspace/"', page.text)
+        self.assertIn("Back to workspace</a>", page.text)
+        self.assertIn(">Incidents</button>", page.text)
+        self.assertNotIn(">Workspace</button>", page.text)

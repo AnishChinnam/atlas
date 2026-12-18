@@ -31,8 +31,6 @@ def main():
     plots = page[page.index("function training()"):page.index("fetch('/data')")]
     data = json.dumps(reports).replace("<", r"\u003c")
     html = head + "}\n" + viewer + plots + f"let live=null; D={data}; inspect(3);</script></html>"
-    if (OUT / 'workspace/index.html').exists():
-        html = html.replace('>Source and setup</a>', '>Source and setup</a> · <a style="color:inherit" href="./workspace/">Open workspace</a>')
     (OUT / 'index.html').write_text(html)
     for f in (ROOT / 'ui').glob('*-LICENSE.txt'):
         copyfile(f, OUT / f.name)
