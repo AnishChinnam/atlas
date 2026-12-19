@@ -557,6 +557,8 @@ export default function Home() {
     </form>
   );
   return (
+    <>
+    {createElement("project-cover", {workspace:"",target:".shell"})}
     <div className="shell">
       {menu && (
         <button
@@ -947,5 +949,6 @@ export default function Home() {
         {modal && notice}
       </dialog>
     </div>
+    </>
   );
 }

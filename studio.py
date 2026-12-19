@@ -21,6 +21,10 @@ async def icon(request):
     return FileResponse("web/public/atlas.svg")
 
 
+async def cover_asset(request):
+    return FileResponse(Path("web/public") / request.url.path.rsplit("/", 1)[1])
+
+
 async def relief(request):
     return FileResponse("web/public/relief.js", media_type="text/javascript")
 
@@ -115,6 +119,7 @@ app = Starlette(
         Route("/data", reports),
         Route("/atlas/appearance.js", appearance),
         Route("/atlas/relief.js", relief),
+        *[Route("/atlas/" + f, cover_asset) for f in ("cover.js", "display.ttf", "ridge.png")],
         Route("/atlas/atlas.svg", icon),
     ]
     + [
