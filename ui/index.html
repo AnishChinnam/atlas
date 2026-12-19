@@ -217,6 +217,17 @@ html[data-theme=light] body{background:#fbfaf7;color:#152839;--rule:#d6dcdf;--qu
 [data-theme=dark] .chart circle{fill:#89baff}
 [data-theme=dark] #body .panel summary{color:#b5d8ff}
 [data-theme=light] .chart text{fill:#294561}
+</style><style>
+main .hero:has(+ #body .case-nav){height:clamp(250px,23vw,370px);padding-bottom:32px}
+main .hero:has(+ #body .case-nav) h1{font-size:clamp(46px,5.5vw,92px);line-height:1.05}
+#body .case-nav{display:flex;align-items:center;gap:8px}
+#body .case-nav label{font:600 14px Plex,sans-serif;letter-spacing:.02em}
+#body .case-nav a{margin-left:auto;font-size:14px;color:inherit;text-underline-offset:4px;margin-right:10px}
+#body .case-nav button{color:inherit;background:none;border:1px solid #8492a6;border-radius:50%;width:40px;height:40px;font:20px Arial;padding:0}
+#body .case-nav button:hover{background:#bb461a;color:white}
+#body .query:has(.case-nav) select{margin-bottom:0!important;border-radius:6px;font-weight:500!important}
+#body:has(.case-nav) .panel{border-radius:8px;box-shadow:none}
+@media(max-width:540px){#body .case-nav{gap:5px}#body .case-nav a{font-size:12px;margin-right:0}#body .case-nav label{font-size:12px}}
 </style></head>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 44 36" width="41" aria-hidden="true"><path fill="#214bea" d="M0 34 19 1h7L7 34zm12 0L28 6l16 28H32l-5-9 4-7-3-5-12 21z"/></svg>Atlas</div>
 <a class="return-link" href="/atlas/workspace/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to workspace</a>
