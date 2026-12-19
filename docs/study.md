@@ -1,5 +1,7 @@
 # Does a second pass improve incident reports?
 
+[New study · Testing answer-order sensitivity on 1,440 questions](routing-robustness.md)
+
 We tested 240 synthetic questions across two services. When a draft was limited to three facts, revision recovered 40 incomplete comparisons. An uncapped first pass tied revision. The simpler fix here is to remove the limit.
 
 ## Routing
