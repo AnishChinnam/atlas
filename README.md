@@ -1,5 +1,7 @@
 # Atlas
 
+[New study · Testing answer-order sensitivity on 1,440 questions](docs/routing-robustness.md)
+
 [Open the interactive workspace demo](https://anishchinnam.github.io/atlas/workspace/) · [Setup and architecture](docs/workspace.md)
 
 [Operations and safety](docs/operations.md) · Inspect failed runs, check answers against evidence, set per-run limits and monitor PulseCheck services.
