@@ -725,6 +725,7 @@ export default function Home() {
         {!active ? (
           <div className="welcome">
             <div className="landscape">
+              {createElement("atlas-relief", {"aria-hidden":true})}
               <div>
                 <h1>Trace the incident.</h1>
                 <p>
@@ -732,6 +733,11 @@ export default function Home() {
                     ? "Explore a recorded Atlas investigation, one tool call at a time."
                     : "Compare service health, check escalation rules or find recovery steps."}
                 </p>
+                <button className="descend" onClick={() => {
+                  const first=document.querySelector<HTMLElement>(".starter textarea, .starter .prompts button, .starter button");
+                  first?.focus({preventScroll:true});
+                  first?.scrollIntoView({block:"center"});
+                }}>{replay ? "Browse cases" : "Start investigating"} ↓</button>
               </div>
             </div>
             <div className="starter">

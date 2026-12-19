@@ -798,3 +798,10 @@ header atlas-appearance {
  .landscape p,.prompts button {font-size:15px}
  .prompts button {gap:10px}
 }
+.welcome .landscape{min-height:clamp(410px,39vw,610px);align-items:center;padding-block:60px 80px}
+.welcome .landscape:before{display:none}
+.landscape>div{position:relative;max-width:60%}
+.landscape h1{max-width:8em;line-height:.98}
+.landscape .descend{color:#ffdbab;border-bottom:1px solid currentColor;margin-top:24px;padding:6px 0}
+@media(max-width:700px){.welcome .landscape{align-items:end;padding-block:150px 50px}.landscape>div{max-width:100%}}
+@media(prefers-reduced-motion:no-preference){.welcome{scroll-behavior:smooth}}
