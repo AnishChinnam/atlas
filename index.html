@@ -228,6 +228,17 @@ main .hero:has(+ #body .case-nav) h1{font-size:clamp(46px,5.5vw,92px);line-heigh
 #body .query:has(.case-nav) select{margin-bottom:0!important;border-radius:6px;font-weight:500!important}
 #body:has(.case-nav) .panel{border-radius:8px;box-shadow:none}
 @media(max-width:540px){#body .case-nav{gap:5px}#body .case-nav a{font-size:12px;margin-right:0}#body .case-nav label{font-size:12px}}
+</style><script defer src="/atlas/relief.js"></script><style>
+main #hero.hero:not(:has(+ #body .logbook)){height:clamp(410px,39vw,610px);justify-content:center;padding-bottom:0}
+main #hero .horizon{display:none}
+#hero atlas-relief{inset:0 calc((100% - 100vw + 220px)/2);z-index:-1}
+main #hero.hero{isolation:isolate}
+main #hero.hero p{max-width:400px;text-wrap:balance}
+#hero .descend{margin-top:24px;background:none;border:none;border-bottom:1px solid #ffdbab;font:500 16px Plex,sans-serif;color:#ffdbab;padding:6px 0}
+body:has(.logbook) .descend{display:none}
+@media(max-width:900px){#hero atlas-relief{inset:0 calc((100% - 100vw)/2)}}
+@media(max-width:700px){main #hero.hero:not(:has(+ #body .logbook)){height:390px;justify-content:end;padding-bottom:25px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style></head>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 44 36" width="41" aria-hidden="true"><path fill="#214bea" d="M0 34 19 1h7L7 34zm12 0L28 6l16 28H32l-5-9 4-7-3-5-12 21z"/></svg>Atlas</div>
 <a class="return-link" href="/atlas/workspace/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to workspace</a>
@@ -259,7 +270,10 @@ function stats(items){return '<div class="stats">'+items.map(([a,b,c])=>'<div cl
 function render(i){
  tab=i;document.querySelectorAll('nav button').forEach((b,k)=>{b.classList.toggle('active',k===i);b.onclick=()=>render(k)});
  const hero=$('#hero');
- if(!hero.children.length)hero.innerHTML='<div class="horizon" aria-hidden="true"><div class="terrain"></div></div><h1></h1><p></p>';
+ if(!hero.children.length)hero.innerHTML='<atlas-relief aria-hidden="true"></atlas-relief><h1></h1><p></p><button class="descend">Explore ↓</button>';
+ const jump=hero.querySelector(".descend");
+ jump.textContent=["Inspect a case ↓","View training runs ↓","View results ↓"][i];
+ jump.onclick=()=>{const target=document.getElementById("body");target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"start"})};
  const changed=hero.querySelector('h1').textContent!==titles[i][0] && hero.querySelector('h1').textContent;
  hero.querySelector('h1').textContent=titles[i][0];hero.querySelector('p').textContent=titles[i][1];
  if(changed&&!matchMedia('(prefers-reduced-motion: reduce)').matches) hero.querySelectorAll('h1,p').forEach(el=>el.animate([{opacity:.3,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:310}));
