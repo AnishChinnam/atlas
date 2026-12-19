@@ -769,3 +769,32 @@ header atlas-appearance {
     display: none;
   }
 }
+
+/* The workspace opens on a panorama and a numbered investigation index. */
+.welcome { padding:0 0 48px }
+.welcome .landscape {
+  max-width:none; border-radius:0; min-height:clamp(300px,30vw,480px);
+  align-items:end; padding:56px 8% 72px;
+}
+.welcome .landscape:before {
+  background:linear-gradient(0deg,#061427f0,transparent 75%),linear-gradient(90deg,#071b3580,transparent 70%),url("/atlas/ridge.png") 66% 40%/cover;
+}
+.landscape h1 { font-size:clamp(46px,5.6vw,94px); line-height:1; letter-spacing:-.055em }
+.landscape p { max-width:480px; font-size:17px; line-height:1.5 }
+.welcome .starter { width:min(84%,900px); margin-inline:auto }
+.welcome .starter:has(> h2:first-child) {margin-top:38px}
+.starter h2 {font:600 15px/1.4 Plex,sans-serif; letter-spacing:0}
+.prompts {counter-reset:prompt;border-top:1px solid var(--line)}
+.prompts button {counter-increment:prompt; gap:18px; padding:19px 0; font-size:18px}
+.prompts button:before {content:counter(prompt,decimal-leading-zero);font:13px monospace;color:var(--accent)}
+.prompts button span {flex:1}
+@media (prefers-reduced-motion:no-preference) {
+ .prompts svg {transition:transform .2s}
+ .prompts button:hover svg {transform:translate(2px,-3px)}
+}
+@media(max-width:660px){
+ .welcome .landscape {padding:80px 6% 56px;min-height:272px}
+ .welcome .starter {width:89%}
+ .landscape p,.prompts button {font-size:15px}
+ .prompts button {gap:10px}
+}
