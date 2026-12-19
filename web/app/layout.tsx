@@ -10,6 +10,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script src="/atlas/appearance.js" />
+        <script defer src="/atlas/relief.js" />
       </head>
       <body>{children}</body>
     </html>
