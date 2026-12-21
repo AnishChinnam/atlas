@@ -232,3 +232,71 @@ dialog.operations-window {
     padding: 8px;
   }
 }
+.ops .map-toggle,
+.ops .map-controls button {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 13px;
+  min-height: 40px;
+}
+.ops .map-toggle {
+  margin: 14px 0;
+  font-size: 14px;
+  gap: 16px;
+}
+.ops .run-map {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.ops .map-window {
+  height: 150px;
+  position: relative;
+}
+.ops .run-map .react-flow__node small,
+.ops .run-map .react-flow__node b {
+  display: block;
+  color: inherit;
+  font-size: 14px;
+  text-align: left;
+}
+.ops .run-map .react-flow__node small {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+.ops .map-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+}
+.ops .map-controls output {
+  font-size: 14px;
+  text-align: center;
+  color: var(--ink);
+}
+.ops .map-controls button:disabled {
+  opacity: 0.45;
+}
+.ops .run-map input {
+  width: 92%;
+  margin: 6px 4% 14px;
+  accent-color: var(--accent);
+}
+@media (max-width: 680px) {
+  .ops .map-window {
+    height: 290px;
+  }
+  .ops .map-controls output {
+    font-size: 12px;
+  }
+  .ops .map-controls button {
+    padding: 8px 12px;
+  }
+}

@@ -1,8 +1,13 @@
 "use client";
 import { useState, useEffect } from "react";
 import { RefreshCw, ShieldCheck, Activity, History } from "lucide-react";
+import dynamic from "next/dynamic";
 import sample from "./sample-ops.json";
 import "./operations.css";
+const RunMap = dynamic(() => import("./run-map"), {
+  ssr: false,
+  loading: () => <p>Loading stages…</p>,
+});
 export type Limits = {
   seconds: number;
   calls: number;
@@ -83,6 +88,7 @@ export function Usage({ trace: t }: { trace: Diagnostic }) {
   );
 }
 function Waterfall({ trace: t }: { trace: Diagnostic }) {
+  const [map, setMap] = useState(false);
   let elapsed = 0;
   return (
     <div className="waterfall">
@@ -99,6 +105,18 @@ function Waterfall({ trace: t }: { trace: Diagnostic }) {
       <small>
         Trace {t.id} · {t.source}
       </small>
+      {t.spans.length > 0 && (
+        <button
+          type="button"
+          className="map-toggle"
+          aria-expanded={map}
+          onClick={() => setMap(!map)}
+        >
+          {map ? "Hide execution map" : "Explore execution map"}{" "}
+          <span aria-hidden="true">{map ? "−" : "+"}</span>
+        </button>
+      )}
+      {map && <RunMap trace={t} />}
       {t.spans.map((s, i) => {
         const left = (elapsed / Math.max(t.ms, 1)) * 100;
         elapsed += s.ms;

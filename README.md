@@ -130,3 +130,9 @@ The scripted policy replays a known fix, so its results show that the pipeline w
 ## Python practice
 
 Start with [the recall exercises](practice/README.md). The reference solutions have separate tests.
+
+## Interactive interface
+
+Open Operations, expand a run and choose **Explore execution map**. React Flow shows recorded stages around the selection. The initial selection is the longest stage. Use the slider or arrow buttons to inspect the others. The diagram shows observed stage order, not a dependency graph.
+
+The opening scene uses GSAP ScrollTrigger with native scrolling. Rebuild the checked-in browser bundles from the repository root with `cd web && npm ci && npm run build:effects`. Source files live in `web/effects/`. [Library notices](web/public/frontend-notices.txt)
