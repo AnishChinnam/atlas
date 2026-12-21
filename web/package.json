@@ -4,13 +4,17 @@
   "scripts": {
     "build": "next build --webpack",
     "dev": "next dev",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "build:effects": "esbuild effects/entrance.js --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outdir=public"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
+    "@xyflow/react": "^13.1.0",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
     "next": "^16.5.3",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
@@ -18,5 +22,8 @@
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
