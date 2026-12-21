@@ -5,7 +5,31 @@ import sqlite3
 from contextlib import closing
 
 
-def search(files, q):
+# Binary concept vectors keep uploads offline and make synonyms auditable.
+GROUPS = [
+    set(group.split())
+    for group in (
+        "outage downtime unavailable offline unavailability",
+        "latency delay delays slow slowness sluggish",
+        "disk storage volume space",
+        "password passwords credential credentials passphrase",
+        "revert rollback undo backout",
+        "deploy release deployment rollout",
+        "billing invoice invoices pricing charges",
+        "escalate escalation notify page paging oncall",
+        "backup backups snapshot snapshots",
+        "recovery restore recover restoration",
+        "quota quotas limit limits cap",
+        "refund refunds reimburse reimbursement",
+    )
+]
+
+
+def concepts(words):
+    return {i for i, group in enumerate(GROUPS) if not group.isdisjoint(words)}
+
+
+def search(files, q, *, hybrid=True):
     stop = set(
         "a an the why what is was does for did when how we and to in of are do can it should about on my with from this".split()
     )
@@ -29,10 +53,29 @@ def search(files, q):
                         ),
                     )
         query = " OR ".join(f'"{x}"' for x in terms)
-        return [
-            dict(text=a, source=b)
-            for a, b in db.execute(
-                "select body,source from docs where docs match ? order by rank,rowid limit 3",
+        lexical = [
+            r[0]
+            for r in db.execute(
+                "select rowid from docs where docs match ? order by rank,rowid limit 30",
                 (query,),
             )
         ]
+        scores = {key: 1 / (60 + rank) for rank, key in enumerate(lexical, 1)}
+        target = concepts(terms) if hybrid else set()
+        if target:
+            matches = []
+            for key, body in db.execute("select rowid,body from docs"):
+                features = concepts(set(re.findall(r"[^\W_]+", body.lower())))
+                shared = len(target & features)
+                if shared:
+                    cosine = shared / (len(target) * len(features)) ** 0.5
+                    matches.append((-cosine, key))
+            for rank, (_, key) in enumerate(sorted(matches)[:30], 1):
+                scores[key] = scores.get(key, 0) + 1 / (60 + rank)
+        results = []
+        for key in sorted(scores, key=scores.get, reverse=True)[:3]:
+            body, source = db.execute(
+                "select body,source from docs where rowid=?", (key,)
+            ).fetchone()
+            results.append(dict(text=body, source=source))
+        return results

@@ -136,3 +136,9 @@ Start with [the recall exercises](practice/README.md). The reference solutions h
 Open Operations, expand a run and choose **Explore execution map**. React Flow shows recorded stages around the selection. The initial selection is the longest stage. Use the slider or arrow buttons to inspect the others. The diagram shows observed stage order, not a dependency graph.
 
 The opening scene uses GSAP ScrollTrigger with native scrolling. Rebuild the checked-in browser bundles from the repository root with `cd web && npm ci && npm run build:effects`. Source files live in `web/effects/`. [Library notices](web/public/frontend-notices.txt)
+
+### Hybrid search for private files
+
+In the local workspace, upload a document, select the private library and ask a question. For example, “undo rollout” can retrieve “rollback a failed deployment.” SQLite FTS5 ranks passages with BM25. A second ranking uses cosine similarity over 12 hand-written synonym groups. Reciprocal rank fusion (k=60, up to 30 candidates per ranking) returns three passages with source labels. The index is rebuilt in memory from the current account's files. No model download or external embedding service is required. The public replay has no private uploads.
+
+Run `python -m unittest discover -s tests -p test_library.py`. On six short documents, both methods ranked the right document first for six literal queries. On six hand-picked synonym queries BM25 found none and hybrid search found all six. These examples exercise known vocabulary and do not estimate performance on unseen language. The separate runbook evaluation still measures lexical retrieval.
