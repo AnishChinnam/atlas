@@ -44,7 +44,7 @@
     @media(max-width:650px){.foot{flex-direction:column;gap:20px;bottom:6%}.foot p{text-align:center}.title{top:18%}button{padding:14px 20px}}
     @media(prefers-reduced-motion:no-preference){
       .beam{animation:cross 2.6s .55s cubic-bezier(.32,.1,.32,1) both}
-      .title{animation:rise 1.1s cubic-bezier(.19,.82,.26,1) backwards}
+      
       .foot{animation:rise .85s .22s cubic-bezier(.19,.82,.26,1) backwards}
       button span{transition:transform .3s}
       button:hover span{transform:translateY(4px)}
