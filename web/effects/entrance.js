@@ -1,3 +1,6 @@
+import Lenis from "lenis";
+import { SplitText } from "gsap/SplitText";
+gsap.registerPlugin(SplitText);
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
@@ -9,7 +12,23 @@ export function mount(host) {
   const foot = root.querySelector(".foot");
   const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    // One timeline follows the native scrollbar and also reverses on the way back.
+    // React Bits Magnet interaction, scoped to the existing shadow DOM.
+    const button = foot.querySelector("button");
+    function attract(e) {
+      if (e.pointerType !== "mouse") return;
+      const box = button.getBoundingClientRect();
+      gsap.to(button, {x:(e.clientX-box.left-box.width/2)*0.1,
+        y:(e.clientY-box.top-box.height/2)*0.16,
+        ease:"power3.out",duration:0.24,overwrite:true});
+    }
+    const release = () => gsap.to(button,{x:0,y:0,ease:"back.out(2)",duration:0.4,overwrite:true});
+    button.style.transition = "none";
+    button.addEventListener("pointermove", attract);
+    button.addEventListener("pointerleave", release);
+    const style = document.createElement("style");
+    style.textContent = "html.lenis.lenis-smooth{scroll-behavior:auto!important} .lenis.lenis-smooth iframe{pointer-events:none}";
+    document.head.append(style);
+
     const timeline = gsap.timeline({
       scrollTrigger: {
         trigger: host,
@@ -31,13 +50,18 @@ export function mount(host) {
         0,
       )
       .to(foot, { opacity: 0, y: 32, duration: 0.32 }, 0);
-    const plates = root.querySelectorAll(".plate");
-    if (plates.length)
-      timeline.to(
-        plates,
-        { y: (i) => (1.5 - i) * 32, stagger: 0.03, duration: 0.85 },
-        0,
-      );
+    const disposeScene = scene(root, frame);
+    // Only the artwork intercepts wheel input. Leave tools, dialogs and grids native.
+    const scroll = new Lenis({
+      autoRaf: false, lerp: 0.16, syncTouch: false,
+      virtualScroll: ({event}) => event.type === "wheel" &&
+        !event.ctrlKey && event.composedPath().includes(host),
+    });
+    const tick = time => scroll.raf(time * 1000);
+    gsap.ticker.add(tick);
+    scroll.on("scroll", ScrollTrigger.update);
+    const interrupt = () => scroll.scrollTo(window.scrollY, {immediate:true, force:true});
+    host.addEventListener("click", interrupt, true);
     const lamp = document.createElement("div");
     lamp.setAttribute("aria-hidden", "true");
     Object.assign(lamp.style, {
@@ -77,7 +101,29 @@ export function mount(host) {
       host.removeEventListener("pointerleave", leave);
       gsap.killTweensOf(lamp);
       lamp.remove();
+      style.remove();
+      button.removeEventListener("pointermove",attract);
+      button.removeEventListener("pointerleave",release);
+      gsap.killTweensOf(button);
+      button.style.removeProperty("transition");
+      button.style.removeProperty("transform");
+      host.removeEventListener("click", interrupt, true);
+      gsap.ticker.remove(tick);
+      scroll.destroy();
+      disposeScene();
+
     };
   });
   return () => mm.revert();
+}
+
+// Native equivalent of the React Bits SplitText reveal for the shadow DOM cover.
+function scene(root) {
+  const title = root.querySelector(".title");
+  const split = SplitText.create(title, {type:"chars", aria:"auto"});
+  const reveal = gsap.from(split.chars, {
+    yPercent: 28, rotation: -5, transformOrigin:"bottom left",
+    opacity:0, stagger:0.085, duration:1.05, ease:"expo.out",
+  });
+  return () => { reveal.kill(); split.revert(); };
 }
