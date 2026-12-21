@@ -119,7 +119,7 @@ app = Starlette(
         Route("/data", reports),
         Route("/atlas/appearance.js", appearance),
         Route("/atlas/relief.js", relief),
-        *[Route("/atlas/" + f, cover_asset) for f in ("cover.js", "entrance.js", "display.ttf", "ridge.png")],
+        *[Route("/atlas/" + f, cover_asset) for f in ("cover.js", "entrance.js", "display.ttf", "ridge.png", "ridge.webp")],
         Route("/atlas/atlas.svg", icon),
     ]
     + [
