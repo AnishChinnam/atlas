@@ -921,7 +921,7 @@ export default function Home() {
         ) : (
           <form onSubmit={sign}>
             <h2>{modal === "login" ? "Welcome back" : "Create an account"}</h2>
-            <p>Save investigations and private files on this Atlas server.</p>
+            <p>Use a unique password. Demo accounts and files are temporary. Use sample data only.</p>
             <label>
               Username
               <input

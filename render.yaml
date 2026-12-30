@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: atlas-bhanuac
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: false
+    healthCheckPath: /healthz
+    envVars:
+      - key: ATLAS_RENDER_DEMO
+        value: "1"
+      - key: DATABASE_URL
+        value: sqlite:////tmp/atlas-demo.db

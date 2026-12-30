@@ -43,3 +43,45 @@ class HostTest(unittest.TestCase):
                 self.assertNotEqual(
                     c.get("https://atlas.example.org/").status_code, 403
                 )
+
+
+class RenderDemo(unittest.TestCase):
+    def test_origin_and_cookie(self):
+        from unittest.mock import patch
+        from fastapi.testclient import TestClient
+        from workspace import create
+        import os, tempfile
+
+        host = "atlas-demo.onrender.com"
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.dict(
+                os.environ,
+                ATLAS_RENDER_DEMO="1",
+                RENDER_EXTERNAL_HOSTNAME=host,
+                REDIS_URL="",
+            ),
+        ):
+            with TestClient(
+                create("sqlite:///" + d + "/db", use_models=False),
+                base_url="http://" + host,
+            ) as c:
+                self.assertEqual(c.get("/healthz").status_code, 200)
+                self.assertEqual(c.get("/api/state").status_code, 403)
+                headers = {
+                    "Origin": "https://" + host,
+                    "X-Atlas": "1",
+                    "X-Forwarded-Proto": "https",
+                }
+                r = c.post(
+                    "/api/auth/register",
+                    headers=headers,
+                    json={"name": "temporary", "password": "fake-test-only"},
+                )
+                self.assertEqual(r.status_code, 200)
+                self.assertIn("Secure", r.headers["set-cookie"])
+                headers["Origin"] = "https://wrong.example"
+                self.assertEqual(
+                    c.post("/api/auth/logout", headers=headers, json={}).status_code,
+                    403,
+                )

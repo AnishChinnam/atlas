@@ -1,5 +1,7 @@
 # Atlas
 
+[Deploy a temporary demo on Render](https://render.com/deploy?repo=https://github.com/AnishChinnam/atlas) · Choose the Free instance only. Simulated metrics and deterministic evidence selection run without a model API. The demo keeps its SQLite database on ephemeral disk. Use sample data only.
+
 [Watch the short walkthrough](docs/walkthrough.mp4)
 
 ```mermaid

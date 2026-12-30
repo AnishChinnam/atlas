@@ -117,7 +117,8 @@ def create(url=None, *, use_models=None):
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.state.engine = engine
     hosts=["localhost","127.0.0.1","testserver"]
-    public_host=os.getenv("ATLAS_PUBLIC_HOST")
+    render_demo = os.getenv("ATLAS_RENDER_DEMO") == "1"
+    public_host = os.environ["RENDER_EXTERNAL_HOSTNAME"] if render_demo else os.getenv("ATLAS_PUBLIC_HOST")
     if public_host:
         if not re.fullmatch(r"[a-z0-9.-]+", public_host):raise ValueError("Set a single hostname")
         hosts.append(public_host)
@@ -125,8 +126,17 @@ def create(url=None, *, use_models=None):
         TrustedHostMiddleware, allowed_hosts=hosts
     )
 
+    @app.get("/healthz")
+    async def healthz():
+        return {"status":"ready"}
+
     @app.middleware("http")
     async def guard(req: Request, call_next):
+        # Render terminates TLS before forwarding requests to the private container.
+        if render_demo and req.headers.get("host")==public_host:
+            if req.headers.get("x-forwarded-proto","").split(",")[0].strip()!="https" and req.scope["path"]!="/healthz":
+                return JSONResponse({"detail":"HTTPS required"},403)
+            req.scope["scheme"]="https"
         if public_host and req.url.hostname==public_host and req.url.scheme!="https":
             return JSONResponse({"detail":"HTTPS required"},403)
         if req.url.path.startswith("/api/") and req.method != "GET":
