@@ -805,3 +805,16 @@ header atlas-appearance {
 .landscape .descend{color:#ffdbab;border-bottom:1px solid currentColor;margin-top:24px;padding:6px 0}
 @media(max-width:700px){.welcome .landscape{align-items:end;padding-block:150px 50px}.landscape>div{max-width:100%}}
 @media(prefers-reduced-motion:no-preference){.welcome{scroll-behavior:smooth}}
+
+.brand .atlas-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: inherit;
+  letter-spacing: inherit;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.brand .atlas-home:hover { color: var(--accent); }

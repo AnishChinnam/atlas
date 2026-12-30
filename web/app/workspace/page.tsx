@@ -581,8 +581,10 @@ export default function Home() {
       )}
       <aside className={menu ? "shown" : ""}>
         <div className="brand">
-          <Mountain size={30} strokeWidth={1.6} />
-          Atlas
+          <button className="atlas-home" data-atlas-home="" aria-label="Atlas title screen" onClick={() => open(false)}>
+            <Mountain size={30} strokeWidth={1.6} />
+            Atlas
+          </button>
           <button className="mobile ml-auto" onClick={() => open(false)}>
             <X />
           </button>
