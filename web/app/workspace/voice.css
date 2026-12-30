@@ -1,0 +1,65 @@
+.voice-strip {
+  font:
+    500 14px/1.4 Plex,
+    sans-serif;
+  margin: 12px 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.voice-strip > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.voice-strip button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: inherit;
+  font: inherit;
+  padding: 7px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.voice-strip button svg {
+  color: var(--accent);
+}
+.voice-strip button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.voice-strip small {
+  font-size: 12px;
+  color: var(--quiet);
+  display: block;
+}
+.voice-strip button:disabled {
+  opacity: 0.55;
+}
+.welcome .starter:has(> .voice-strip) {
+  margin-top: 22px;
+}
+.voice-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+}
+.voice-level i {
+  width: 2px;
+  height: 15px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .voice-level i {
+    animation: level-meter 0.48s ease-in-out infinite alternate;
+  }
+}
+@keyframes level-meter {
+  to {
+    transform: scaleY(0.25);
+  }
+}

@@ -142,3 +142,13 @@ The opening scene uses finite Web Animations and native scrolling with no contin
 In the local workspace, upload a document, select the private library and ask a question. For example, “undo rollout” can retrieve “rollback a failed deployment.” SQLite FTS5 ranks passages with BM25. A second ranking uses cosine similarity over 12 hand-written synonym groups. Reciprocal rank fusion (k=60, up to 30 candidates per ranking) returns three passages with source labels. The index is rebuilt in memory from the current account's files. No model download or external embedding service is required. The public replay has no private uploads.
 
 Run `python -m unittest discover -s tests -p test_library.py`. On six short documents, both methods ranked the right document first for six literal queries. On six hand-picked synonym queries BM25 found none and hybrid search found all six. These examples exercise known vocabulary and do not estimate performance on unseen language. The separate runbook evaluation still measures lexical retrieval.
+
+### Voice in the workspace
+
+Choose **Ask by voice** in a supported browser and grant microphone access. In the public replay, say “checkout”, “recovery” or “compare”. Sign in locally for free-form questions and follow-ups through the existing investigation pipeline.
+
+The browser may send audio to its speech service. Atlas receives the final transcript as a normal question and applies normal history retention. Avoid sensitive spoken input. Recognition runs one English turn at a time. Interrupt & ask starts another turn. Stop voice cancels recording or playback and leaves submitted investigations running. Spoken previews omit citation markers and cover up to 600 characters. Check the full answer and evidence on screen. Timing starts at final transcript and ends when playback starts.
+
+For a simulated smoke test with Playwright and Chrome installed, run
+`REPLAY_URL=https://anishchinnam.github.io/atlas/workspace/ node web/tests/voice.cjs`.
+This tests UI state transitions without microphone hardware.

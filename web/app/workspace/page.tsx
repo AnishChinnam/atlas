@@ -1,4 +1,5 @@
 "use client";
+import {useVoice} from "./voice";
 import { createElement, useState, useEffect, useRef, FormEvent } from "react";
 import {
   Mountain,
@@ -321,6 +322,7 @@ export default function Home() {
     else last?.scrollIntoView({ block: "start" });
   }, [current?.events.length, runs.length, tid]);
   function clear() {
+    voice.stop();
     select("");
     show([]);
     scope(false);
@@ -354,7 +356,11 @@ export default function Home() {
       popup("");
     });
   }
-  function investigate(question: string) {
+  const voice = useVoice(busy, q=>investigate(q,true), replay?examples.map(e=>e.question):[], runs.at(-1)?.answer||"", [state.user,library,modal].join("/"));
+  function investigate(question: string, aloud=false) {
+    if(!aloud)voice.stop();
+    const voiceId=voice.epoch.current;
+    let spokenAnswer="";
     if (!question.trim() || busy) return;
     if (!state.user && !replay) {
       ask(question);
@@ -380,6 +386,7 @@ export default function Home() {
               events: result.events.slice(0, i),
             });
           }
+          spokenAnswer=result.answer;
           show([result]);
           return;
         }
@@ -427,6 +434,7 @@ export default function Home() {
             if (kind === "error") throw Error(v);
             if (kind === "done") {
               live(null);
+              spokenAnswer=v.result.answer;
               select(v.thread);
               show((prev) => [...prev, v.result]);
               ask("");
@@ -439,6 +447,8 @@ export default function Home() {
       } finally {
         live(null);
       }
+     }).finally(()=>{
+      if(aloud && voice.epoch.current===voiceId) voice.finish(spokenAnswer);
     });
   }
   async function remove(kind: string, id: string) {
@@ -632,6 +642,7 @@ export default function Home() {
                           await request("threads/" + t.id)
                         ).json();
                         show(list);
+                        voice.stop();
                         select(t.id);
                         ask("");
                         scope(
@@ -743,6 +754,7 @@ export default function Home() {
               </div>
             </div>
             <div className="starter">
+              {(replay||state.user)&&voice.ui}
               {!replay && composer}
               {!modal && notice}
               <h2>
@@ -825,6 +837,7 @@ export default function Home() {
               </div>
             </section>
             <div className="dock">
+              {voice.ui}
               {!modal && notice}
               {composer}
             </div>
