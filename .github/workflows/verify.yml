@@ -27,3 +27,16 @@ jobs:
           name: tested-site
           path: site/
           retention-days: 7
+  hosted-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t atlas-demo .
+      - name: Exercise the deployed container with a temporary account
+        run: |
+          docker run -d --name atlas-ci -p 127.0.0.1:8770:8770 -e ATLAS_RENDER_DEMO=1 -e RENDER_EXTERNAL_HOSTNAME=demo.onrender.com -e DATABASE_URL=sqlite:////tmp/demo.db atlas-demo
+          curl -fsS --retry-all-errors --retry 6 http://127.0.0.1:8770/healthz
+          python3 scripts/smoke_container.py
+      - if: failure()
+        run: docker logs atlas-ci
