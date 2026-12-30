@@ -1,5 +1,12 @@
 # Atlas
 
+[Watch the short walkthrough](docs/walkthrough.mp4)
+
+```mermaid
+flowchart LR
+    Question --> Planner --> MCP --> Evidence --> Evaluator --> Answer
+```
+
 [New study · Testing answer-order sensitivity on 1,440 questions](docs/routing-robustness.md)
 
 [Open the interactive workspace demo](https://anishchinnam.github.io/atlas/workspace/) · [Setup and architecture](docs/workspace.md)
@@ -152,3 +159,15 @@ The browser may send audio to its speech service. Atlas receives the final trans
 For a simulated smoke test with Playwright and Chrome installed, run
 `REPLAY_URL=https://anishchinnam.github.io/atlas/workspace/ node web/tests/voice.cjs`.
 This tests UI state transitions without microphone hardware.
+
+### Retrieval and incident response
+
+Run `scripts/dense_models.sh` after installing requirements.txt, then `ATLAS_DENSE=1 make serve`. This opt-in path fuses BM25 with local MiniLM vectors, then jointly scores up to 12 query-passage pairs with a cross-encoder. The default still works without model downloads. Embeddings are recomputed per search and kept out of shared storage. The CPU regression checks a paraphrase and account isolation separately. Measure performance on your corpus before enabling this for large libraries.
+
+Set ATLAS_PULSE_DB to a PulseCheck SQLite file and schedule `python -m agent.incidents` with one scheduler. Open Checkout and Search incidents get a read-only investigation under .state/incidents. The scan skips completed report IDs. No alert is sent and no remediation runs.
+
+### Model selection
+
+The existing two-pass evidence evaluator also supports an ordered JSON array in ATLAS_GATEWAY. Each entry has url (full HTTPS chat-completions endpoint), model, key_env (environment variable name) and max_microusd (operator-supplied per-request ceiling). Set ATLAS_RUN_MICROUSD to the per-investigation allowance. Attempts reserve their maximum even on failure. These are estimated reservations, not invoices. The default has no external endpoint. Enabling this explicitly sends questions and incident evidence to the configured providers. Missing keys, exhausted retries or budget fall back to local evidence. Responses only select evidence IDs. The trace shows reported tokens, reservations and elapsed milliseconds.
+
+For an operator-managed Docker host, set ATLAS_DB_PASSWORD and ATLAS_PUBLIC_HOST and use `docker compose -f compose.yaml -f compose.https.yaml up -d --build`. Point the hostname at that host before starting Caddy. The edge subnet must be free. The lightweight image uses the deterministic investigation path. Keep private monitoring data off public instances.

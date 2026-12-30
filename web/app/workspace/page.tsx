@@ -61,6 +61,7 @@ type Run = {
   answer: string;
   events: Tool[];
   plan: Step[];
+  gateway?: {model:string;status:string;ms:number;tokens?:number;reserved_microusd?:number}[];
   rounds: unknown[];
   source: string;
   status: string;
@@ -166,6 +167,7 @@ function Trace({ run }: { run: Run }) {
           {run.events.length} {run.events.length === 1 ? "call" : "calls"}
         </small>
       </div>
+      {run.gateway?.map((g,i)=><div key={i}><strong>{g.model}</strong> · {g.status} · {g.ms} ms · {g.tokens??"—"} tokens · ${((g.reserved_microusd||0)/1e6).toFixed(6)} reserved</div>)}
       {run.plan.length > 0 && (
         <details>
           <summary>Plan · {run.plan.length} tasks</summary>
@@ -179,7 +181,7 @@ function Trace({ run }: { run: Run }) {
       {run.events.map((e, i) => (
         <details key={i}>
           <summary>
-            {e.status === "running" ? (
+            <meter style={{width:"min(12vw,70px)"}} aria-label="Relative tool duration" value={e.ms||0} max={Math.max(1,...run.events.map(t=>t.ms||0))}/> {e.status === "running" ? (
               <LoaderCircle className="spin" />
             ) : e.status === "ok" ? (
               <Check />

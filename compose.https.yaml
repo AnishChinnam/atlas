@@ -1,0 +1,23 @@
+services:
+  atlas:
+    command: ["uvicorn","workspace:create","--factory","--host","0.0.0.0","--port","8770","--proxy-headers","--forwarded-allow-ips","172.29.90.2"]
+    environment:
+      ATLAS_PUBLIC_HOST: ${ATLAS_PUBLIC_HOST:?Set a hostname}
+    networks: [default, edge]
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      ATLAS_PUBLIC_HOST: ${ATLAS_PUBLIC_HOST:?Set a hostname}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    ports: ["80:80","443:443"]
+    networks:
+      edge:
+        ipv4_address: 172.29.90.2
+networks:
+  edge:
+    ipam:
+      config: [{subnet: 172.29.90.0/24}]
+volumes:
+  certificates:

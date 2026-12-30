@@ -1,0 +1,4 @@
+{$ATLAS_PUBLIC_HOST} {
+    encode gzip
+    reverse_proxy atlas:8770
+}

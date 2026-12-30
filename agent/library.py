@@ -1,5 +1,6 @@
 """Read-only, account-scoped passage search. Uploaded prose is never a tool instruction."""
 
+import os
 import re
 import sqlite3
 from contextlib import closing
@@ -61,7 +62,8 @@ def search(files, q, *, hybrid=True):
             )
         ]
         scores = {key: 1 / (60 + rank) for rank, key in enumerate(lexical, 1)}
-        target = concepts(terms) if hybrid else set()
+        dense = hybrid and os.getenv("ATLAS_DENSE") == "1"
+        target = concepts(terms) if hybrid and not dense else set()
         if target:
             matches = []
             for key, body in db.execute("select rowid,body from docs"):
@@ -73,7 +75,12 @@ def search(files, q, *, hybrid=True):
             for rank, (_, key) in enumerate(sorted(matches)[:30], 1):
                 scores[key] = scores.get(key, 0) + 1 / (60 + rank)
         results = []
-        for key in sorted(scores, key=scores.get, reverse=True)[:3]:
+        keys = sorted(scores, key=scores.get, reverse=True)
+        if dense:
+            from .dense import rank
+
+            keys = rank(dict(db.execute("select rowid,body from docs")), q, scores)
+        for key in keys[:3]:
             body, source = db.execute(
                 "select body,source from docs where rowid=?", (key,)
             ).fetchone()

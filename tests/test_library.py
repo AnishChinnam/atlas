@@ -38,3 +38,25 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(
             search(FILES, "disk billing")[0]["source"].split()[0], "capacity"
         )
+
+
+class MiniLMTest(unittest.TestCase):
+    def test_local_models(self):
+        import os
+        from pathlib import Path
+        from unittest.mock import patch
+
+        if not all(
+            Path("models", k, "model.safetensors").exists()
+            for k in ["sentence-transformers", "cross-encoder"]
+        ):
+            self.skipTest("Optional MiniLM files absent")
+        with patch.dict(os.environ, ATLAS_DENSE="1"):
+            matches = search(
+                [
+                    ("bus", "Buses run on weekdays"),
+                    ("policy", "Employees may work remotely twice per week."),
+                ],
+                "How often can staff work from home?",
+            )
+            self.assertTrue(matches[0]["source"].startswith("policy"))

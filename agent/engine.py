@@ -533,7 +533,12 @@ async def investigate(
             if emit:
                 emit("review", list(claims))
             controls.phase("generation")
-            answer, rounds = await reflect(q, claims, generator or Generator())
+            from .gateway import configured
+
+            writer = configured(generator or Generator())
+            answer, rounds = await reflect(q, claims, writer)
+            if hasattr(writer, "trace"):
+                response["gateway"] = writer.trace
             controls.phase("output_check")
             evaluation = controls.check_answer(answer, claims.values())
             response.update(

@@ -116,12 +116,19 @@ def create(url=None, *, use_models=None):
         models = use_models
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.state.engine = engine
+    hosts=["localhost","127.0.0.1","testserver"]
+    public_host=os.getenv("ATLAS_PUBLIC_HOST")
+    if public_host:
+        if not re.fullmatch(r"[a-z0-9.-]+", public_host):raise ValueError("Set a single hostname")
+        hosts.append(public_host)
     app.add_middleware(
-        TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
+        TrustedHostMiddleware, allowed_hosts=hosts
     )
 
     @app.middleware("http")
     async def guard(req: Request, call_next):
+        if public_host and req.url.hostname==public_host and req.url.scheme!="https":
+            return JSONResponse({"detail":"HTTPS required"},403)
         if req.url.path.startswith("/api/") and req.method != "GET":
             if req.headers.get("x-atlas") != "1" or req.headers.get(
                 "origin", str(req.base_url).rstrip("/")
