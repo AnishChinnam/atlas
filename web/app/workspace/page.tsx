@@ -676,8 +676,8 @@ export default function Home() {
         </div>
         <footer>
           {replay ? (
-            <a href={repo}>
-              Run Atlas locally <ArrowUpRight />
+            <a href="https://atlas-bhanuac.onrender.com/atlas/workspace/">
+              Open live Atlas <ArrowUpRight />
             </a>
           ) : state.user ? (
             <>
@@ -776,7 +776,7 @@ export default function Home() {
               )}
               <p className="note">
                 {replay
-                  ? "Recorded with simulated metrics. Run locally to ask your own questions or upload files."
+                  ? "Recorded with simulated metrics. Open live Atlas to ask your own questions using sample data."
                   : library
                     ? "Uploaded text stays on your Atlas server."
                     : "Atlas uses six MCP tools. Expand the execution trace to inspect each call."}
