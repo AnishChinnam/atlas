@@ -60,3 +60,22 @@ class MiniLMTest(unittest.TestCase):
                 "How often can staff work from home?",
             )
             self.assertTrue(matches[0]["source"].startswith("policy"))
+
+
+class QuoteTest(unittest.TestCase):
+    def test_citation_and_content_are_bound(self):
+        from agent.library import verify_quotes
+        from agent.controls import Stop
+
+        hits = search(FILES, "Friday")
+        answer = hits[0]["text"] + " [" + hits[0]["source"] + "]"
+        self.assertEqual(verify_quotes(answer, hits, FILES)["citations"], 1)
+        for changed in (
+            answer.replace("Friday", "Monday"),
+            answer.replace("finance", "ops"),
+            answer.split(" [")[0],
+        ):
+            with self.assertRaises(Stop):
+                verify_quotes(changed, hits, FILES)
+        with self.assertRaises(Stop):
+            verify_quotes(answer, hits, FILES[:1])

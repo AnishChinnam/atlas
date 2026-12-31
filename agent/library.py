@@ -1,6 +1,9 @@
 """Read-only, account-scoped passage search. Uploaded prose is never a tool instruction."""
 
 import os
+import json
+import base64
+from . import controls
 import re
 import sqlite3
 from contextlib import closing
@@ -30,7 +33,44 @@ def concepts(words):
     return {i for i, group in enumerate(GROUPS) if not group.isdisjoint(words)}
 
 
-def search(files, q, *, hybrid=True):
+def chunks(name, text):
+    words = text.split()
+    for i in range(0, len(words), 80):
+        body = " ".join(words[i : i + 90])
+        for j in range(0, len(body), 600):
+            yield {
+                "text": body[j : j + 600],
+                "source": f"{name} · passage {i // 80 + 1}.{j // 600 + 1}",
+            }
+
+
+def index_file(name, text):
+    passages = list(chunks(name, text))
+    if os.getenv("ATLAS_DENSE") == "1":
+        from .dense import vectors
+
+        for item, vec in zip(
+            passages, vectors([p["text"] for p in passages]), strict=True
+        ):
+            item["vector"] = base64.b64encode(vec.numpy().tobytes()).decode()
+    return json.dumps(passages, ensure_ascii=False)
+
+
+def verify_quotes(answer, hits, documents):
+    """Independently resolve each quote against the account snapshot, not the model draft."""
+    wanted = {h["source"] for h in hits}
+    expected = [
+        item["text"] + " [" + item["source"] + "]"
+        for name, text in documents
+        for item in chunks(name, text)
+        if item["source"] in wanted
+    ]
+    if len(expected) != len(hits):
+        raise controls.Stop("citation_mismatch")
+    return dict(controls.check_answer(answer, expected), citations=len(expected))
+
+
+def search(files, q, *, hybrid=True, indexed=None, mode=None):
     stop = set(
         "a an the why what is was does for did when how we and to in of are do can it should about on my with from this".split()
     )
@@ -41,18 +81,15 @@ def search(files, q, *, hybrid=True):
         db.execute(
             'create virtual table docs using fts5(body,source unindexed, tokenize="porter unicode61")'
         )
+        cached = {}
         for name, text in files:
-            words = text.split()
-            for i in range(0, len(words), 80):
-                body = " ".join(words[i : i + 90])
-                for j in range(0, len(body), 600):
-                    db.execute(
-                        "insert into docs values (?,?)",
-                        (
-                            body[j : j + 600],
-                            f"{name} · passage {i // 80 + 1}.{j // 600 + 1}",
-                        ),
-                    )
+            saved = (indexed or {}).get(name)
+            for item in json.loads(saved) if saved else chunks(name, text):
+                key = db.execute(
+                    "insert into docs values (?,?)", (item["text"], item["source"])
+                ).lastrowid
+                if item.get("vector"):
+                    cached[key] = item["vector"]
         query = " OR ".join(f'"{x}"' for x in terms)
         lexical = [
             r[0]
@@ -62,8 +99,16 @@ def search(files, q, *, hybrid=True):
             )
         ]
         scores = {key: 1 / (60 + rank) for rank, key in enumerate(lexical, 1)}
-        dense = hybrid and os.getenv("ATLAS_DENSE") == "1"
-        target = concepts(terms) if hybrid and not dense else set()
+        if mode is None:
+            mode = (
+                "bm25"
+                if not hybrid
+                else ("rerank" if os.getenv("ATLAS_DENSE") == "1" else "concepts")
+            )
+        dense = mode in ("vectors", "fusion", "rerank")
+        if mode == "vectors":
+            scores = {}
+        target = concepts(terms) if mode == "concepts" else set()
         if target:
             matches = []
             for key, body in db.execute("select rowid,body from docs"):
@@ -79,7 +124,13 @@ def search(files, q, *, hybrid=True):
         if dense:
             from .dense import rank
 
-            keys = rank(dict(db.execute("select rowid,body from docs")), q, scores)
+            keys = rank(
+                dict(db.execute("select rowid,body from docs")),
+                q,
+                scores,
+                cached,
+                mode == "rerank",
+            )
         for key in keys[:3]:
             body, source = db.execute(
                 "select body,source from docs where rowid=?", (key,)

@@ -38,6 +38,47 @@ class WorkspaceTests(unittest.TestCase):
             "/api/files", headers={"X-Filename": name}, content=body
         )
 
+    @patch.dict(os.environ, ATLAS_ACTIONS_REPO="", ATLAS_DOCKER_CONTAINER="")
+    def test_deployment_trace(self):
+        result = self.run_question(q="Why did the latest deployment fail?")[-1][
+            "value"
+        ]["result"]
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["source"], "Simulated deployment")
+        self.assertEqual(
+            {e["function"] for e in result["events"]},
+            {"workflow_failure", "related_changes", "container_signals"},
+        )
+        self.assertIn("#42", result["answer"])
+        self.assertTrue(
+            all(line.endswith("]") for line in result["answer"].splitlines())
+        )
+
+    @patch.dict(
+        os.environ, ATLAS_ACTIONS_REPO="example/atlas", ATLAS_OPERATORS="operator"
+    )
+    def test_diagnostics_require_permission(self):
+        self.assertEqual(
+            self.client.post("/api/run", json={"q": "Docker logs"}).status_code, 403
+        )
+        self.assertEqual(
+            self.client.post(
+                "/api/auth/register", json=dict(self.data, name="operator")
+            ).status_code,
+            403,
+        )
+
+    def test_index_lifecycle(self):
+        from workspace import query
+
+        self.assertEqual(self.upload().status_code, 200)
+        file_id = self.client.get("/api/state").json()["files"][0]["id"]
+        with self.app.state.engine.begin() as db:
+            self.assertEqual(len(query(db, "select file_id from passages")), 1)
+        self.client.delete("/api/files/" + file_id)
+        with self.app.state.engine.begin() as db:
+            self.assertEqual(query(db, "select file_id from passages"), [])
+
     def test_private_history_and_files(self):
         self.assertEqual(self.upload().status_code, 200)
         file_id = self.client.get("/api/state").json()["files"][0]["id"]

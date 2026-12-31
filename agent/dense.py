@@ -1,4 +1,4 @@
-"""Local account-scoped MiniLM retrieval. Only model weights are cached."""
+"""Local account-scoped MiniLM retrieval. Reuse account-scoped upload embeddings."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -47,21 +47,35 @@ def vectors(texts):
             )
 
 
-def rank(rows, q, scores):
+def rank(rows, q, scores, cached=None, rerank=True):
     import torch
 
     if not rows:
         return []
-    embeddings = torch.stack(list(vectors([q, *rows.values()])))
-    sim = embeddings[1:] @ embeddings[0]
+    import base64
+
+    cached = cached or {}
+    missing = [k for k in rows if k not in cached]
+    fresh = dict(zip(missing, vectors([rows[k] for k in missing]), strict=True))
+    query = next(vectors([q]))
+
+    def lookup(k):
+        if k in fresh:
+            return fresh[k]
+        return torch.frombuffer(
+            bytearray(base64.b64decode(cached[k])), dtype=torch.float32
+        )
+
+    sim = torch.stack([lookup(k) for k in rows]) @ query
+    similarity = dict(zip(rows, sim.tolist()))
     for rank, (k, s) in enumerate(
         sorted(zip(rows, sim.tolist()), key=lambda v: -v[1])[:30], 1
     ):
         if s >= 0.25:
             scores[k] = scores.get(k, 0) + 1 / (60 + rank)
     keys = sorted(scores, key=scores.get, reverse=True)[:12]
-    if not keys:
-        return []
+    if not keys or not rerank:
+        return keys
     tok, net = load("cross-encoder")
     with torch.inference_mode():
         inputs = tok(
@@ -73,4 +87,7 @@ def rank(rows, q, scores):
             return_tensors="pt",
         )
         logits = net(**inputs).logits.flatten().tolist()
-    return [k for k, s in sorted(zip(keys, logits), key=lambda v: -v[1]) if s > -8]
+    ranked = [k for k, s in sorted(zip(keys, logits), key=lambda v: -v[1]) if s > -8]
+    # Recover only a confident semantic leader when the reranker rejects every candidate.
+    leader = max(keys, key=similarity.get)
+    return ranked or ([leader] if similarity[leader] >= 0.35 else [])

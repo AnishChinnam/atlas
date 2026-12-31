@@ -44,5 +44,10 @@ jobs:
           docker run -d --name atlas-ci -p 127.0.0.1:8770:8770 -e ATLAS_RENDER_DEMO=1 -e RENDER_EXTERNAL_HOSTNAME=demo.onrender.com -e DATABASE_URL=sqlite:////tmp/demo.db atlas-demo
           curl -fsS --retry-all-errors --retry 6 http://127.0.0.1:8770/healthz
           python3 scripts/smoke_container.py
+      - name: Verify Docker log classification against a disposable container
+        run: |
+          docker run --name atlas-diagnostic atlas-demo python -c 'print("connection refused")'
+          python3 -m pip install httpx
+          ATLAS_DOCKER_CONTAINER=atlas-diagnostic python3 -c 'from agent.deployments import container_signals; assert container_signals()==dict(state="ok",signals=["connection-refused"])'
       - if: failure()
         run: docker logs atlas-ci

@@ -38,6 +38,11 @@ jobs:
             git show "$BASE:evals/baseline.json" > /tmp/reference.json
           fi
           python -m evals.gate /tmp/reference.json
+      - name: Check hybrid retrieval, abstention and source integrity
+        run: |
+          sh scripts/dense_models.sh
+          python -m unittest discover -s tests -p test_library.py
+          python -m evals.retrieval_compare
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -45,3 +50,4 @@ jobs:
           path: |
             evaluation.json
             evaluation.md
+            results/retrieval-comparison.json

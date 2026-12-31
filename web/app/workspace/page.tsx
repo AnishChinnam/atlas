@@ -781,7 +781,7 @@ export default function Home() {
                   ? "Recorded with simulated metrics. Open live Atlas to ask your own questions using sample data."
                   : library
                     ? "Uploaded text stays on your Atlas server."
-                    : "Atlas uses six MCP tools. Expand the execution trace to inspect each call."}
+                    : "Expand the execution trace to inspect the MCP tools and evidence behind each answer."}
               </p>
             </div>
           </div>

@@ -28,9 +28,9 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import IntegrityError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from agent import controls, operations
+from agent import controls, operations, diagnosis
 from agent.engine import investigate
-from agent.library import search
+from agent.library import search, index_file, verify_quotes
 from agent.run import connect, constrained
 from studio import app as lab
 from studio import gate, index
@@ -88,6 +88,7 @@ def create(url=None, *, use_models=None):
             "sessions": "token text primary key, owner text, expires bigint",
             "threads": "id text primary key, owner text, title text, updated bigint",
             "runs": "id text primary key, thread text references threads(id), created bigint, payload text",
+            "passages": "file_id text primary key, payload text not null",
             "files": "id text primary key, owner text, name text, body text, unique(owner,name)",
             "telemetry": "id text primary key, owner text, created bigint, data text",
             "attempts": "ip text, stamp bigint",
@@ -302,7 +303,9 @@ def create(url=None, *, use_models=None):
                 )[0]["n"]
         if count > 12:
             fail(429, "Too many attempts. Wait one minute.")
-        if action == "register" and os.getenv("ATLAS_PULSE_DB"):
+        if action == "register" and (
+            os.getenv("ATLAS_PULSE_DB") or diagnosis.enabled()
+        ):
             fail(
                 403,
                 "New registrations are disabled when live monitoring is configured.",
@@ -368,6 +371,10 @@ def create(url=None, *, use_models=None):
                 422,
                 "File blocked. Remove credentials, hidden control characters or instruction overrides.",
             )
+        with engine.begin() as db:
+            owner(req, db)
+        async with gate:
+            payload = await asyncio.to_thread(index_file, name, body)
         try:
             with engine.begin() as db:
                 user = owner(req, db)
@@ -378,10 +385,17 @@ def create(url=None, *, use_models=None):
                     >= 20
                 ):
                     fail(409, "Library limit reached (20 files).")
+                file_id = uid()
+                query(
+                    db,
+                    "insert into passages values (:id,:payload)",
+                    id=file_id,
+                    payload=payload,
+                )
                 query(
                     db,
                     "insert into files values (:id,:u,:n,:b)",
-                    id=uid(),
+                    id=file_id,
                     u=user,
                     n=name,
                     b=body,
@@ -414,7 +428,14 @@ def create(url=None, *, use_models=None):
             if kind == "threads":
                 history(db, user, item)
                 query(db, "delete from runs where thread=:id", id=item)
-            elif kind != "files":
+            elif kind == "files":
+                query(
+                    db,
+                    "delete from passages where file_id in (select id from files where id=:id and owner=:u)",
+                    id=item,
+                    u=user,
+                )
+            else:
                 fail(404, "Unknown item.")
             query(db, f"delete from {kind} where id=:id and owner=:u", id=item, u=user)
         return {}
@@ -433,15 +454,19 @@ def create(url=None, *, use_models=None):
         if not isinstance(tid, str) or not re.fullmatch("[a-f0-9]{48}", tid):
             fail(400, "Invalid thread.")
         library = data.get("library") is True
+        deployment = not library and diagnosis.requested(q)
         with engine.begin() as db:
             user = owner(req, db)
-            if not library:
+            if deployment:
+                if not diagnosis.allowed(user):
+                    fail(403, "Deployment diagnostics require an authorized operator.")
+            elif not library:
                 require_feed_access(user)
             memory = History(history(db, user, tid) if data.get("thread") else [])
             files = (
                 query(
                     db,
-                    "select name,body from files where owner=:u order by name",
+                    "select name,body,payload from files left join passages on files.id=passages.file_id where owner=:u order by name",
                     u=user,
                 )
                 if library
@@ -477,6 +502,10 @@ def create(url=None, *, use_models=None):
                     if library
                     else ("pulsecheck" if os.getenv("ATLAS_PULSE_DB") else "fixture")
                 )
+                if deployment:
+                    report["source"] = (
+                        "deployment" if diagnosis.enabled() else "fixture"
+                    )
                 return report
 
             def emit(kind, value):
@@ -512,9 +541,16 @@ def create(url=None, *, use_models=None):
                             if library
                             else "Connecting to MCP",
                         )
-                        if library:
+                        if deployment:
+                            async with connect(deployment=True) as session:
+                                result = await diagnosis.diagnose(session, q, emit)
+                        elif library:
+                            documents = [(f["name"], f["body"]) for f in files]
                             hits = await asyncio.to_thread(
-                                search, [(f["name"], f["body"]) for f in files], q
+                                search,
+                                documents,
+                                q,
+                                indexed={f["name"]: f["payload"] for f in files},
                             )
                             for h in hits:
                                 controls.screen(h["text"])
@@ -524,12 +560,11 @@ def create(url=None, *, use_models=None):
                             answer = "\n".join(
                                 h["text"] + " [" + h["source"] + "]" for h in hits
                             )
-                            expected = answer.splitlines()
                             if models and len(hits) > 1:
                                 answer = await asyncio.to_thread(constrained, q, answer)
                             meter.stage("output_check")
                             result = dict(
-                                evaluation=controls.check_answer(answer, expected)
+                                evaluation=verify_quotes(answer, hits, documents)
                                 if hits
                                 else {"verdict": "abstain"},
                                 question=q,

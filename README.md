@@ -185,3 +185,27 @@ Run `ATLAS_TEST_REDIS=redis://127.0.0.1:6379/4 python -m unittest discover -s te
 For an isolated local demo, place atlas, pulsecheck and rowforge beside each other with each Python environment in .venv. Build the Atlas web UI first. Install redis-server on PATH or set REDIS_SERVER. Set ROWFORGE_DIR and PULSECHECK_DIR for alternate locations. Run `python scripts/connected_demo.py`. Open the three printed links and enter the temporary read key in Service activity. Register disposable local accounts, ask Atlas for the checkout failure rate and upload a sample CSV to RowForge. Two workers share the queue. Ctrl+C removes the lab databases. This launcher does not enable external model APIs.
 
 Standalone servers can set PULSE_TRACES_URL to the private PulseCheck /v1/traces endpoint and PULSE_INGEST_KEY to its writer credential. Best-effort OTLP JSON spans identify investigations and their MCP calls without exporting questions or evidence.
+
+### Deployment diagnostics
+
+Open the [recorded workspace](https://anishchinnam.github.io/atlas/workspace/) and choose “Why did the latest deployment fail?” to inspect three simulated MCP calls. The live workspace uses the same sample when neither source is configured.
+
+For live data, start with a private, trusted local installation and create the operator account before enabling the tools. Verify account ownership first. Set ATLAS_OPERATORS to that account name. Enabling either source disables new registrations and restricts diagnostics to those operators. Run Atlas again after configuration.
+
+- ATLAS_ACTIONS_REPO selects one owner/repository. For private metadata or authenticated downloads, ATLAS_ACTIONS_TOKEN accepts a dedicated read-only credential scoped to Actions, contents and pull requests. An optional local alternative for public repositories is ATLAS_USE_GH_CLI=1 with an authenticated GitHub CLI supporting --allow-escape-sequences. The CLI handles log downloads only. Raw log text stays in the subprocess pipe.
+- ATLAS_DOCKER_CONTAINER selects one container name on a trusted local Docker host. The fixed command reads up to 200 recent log lines from the last 30 minutes. Run on a machine with the Docker CLI configured. Do not mount a Docker socket into a public app.
+- The MCP methods workflow_failure, related_changes and container_signals read the latest failed run, up to three failed jobs, associated pull requests, first page of changed files and selected container signals. An older failed run may already be fixed. Container logs use a separate time window. The report shows associations and suggested checks, not proof of causation. There are no restart, merge or deploy tools. Never expose the stdio process to untrusted clients.
+
+### Prompt regression checks
+
+[Model quality](https://github.com/AnishChinnam/atlas/actions/workflows/evaluate.yml) runs on pull requests, main pushes and manual dispatches. It downloads pinned CPU model checkpoints, trains the router, warms the models and exercises eight synthetic cases over MCP. With the models installed, run `ATLAS_USD_PER_MILLION=1 python -m evals.gate`. Review evaluation.md and evaluation.json or the workflow summary and artifact.
+
+The reference is evals/baseline.json from the target revision when available. Missing cases, failed answer or citation checks, latency above 30 seconds or above both 2.5 seconds and four times reference, and input token or estimated cost growth above 20% plus a small allowance fail the check. The allowance is 16 tokens or USD 0.000016. The estimate prices measured model input tokens at a hypothetical USD 1 per million, excluding training, downloads, retrieval and hosting. This is a local, constrained selection benchmark. A failing workflow blocks merging only when configured as a required check.
+
+### Private document retrieval
+
+Uploads now store passage boundaries and optional vectors alongside the file in one transaction. Deleting the file removes that index. Historical answers may retain cited excerpts. Older unindexed files can still be queried. Atlas builds a temporary account-scoped FTS5 index for each search. The connected lab enables vector search when both checkpoints are installed. The lightweight web container uses lexical and synonym search.
+
+Run `sh scripts/dense_models.sh` with the full Python dependencies, then `python -m evals.retrieval_compare`. [Recorded measurements](results/retrieval-comparison.json) compare lexical, vector, reciprocal rank fusion and cross-encoder reranking on 16 queries plus eight unrelated prompts. Fusion ranks up to 12 candidates. If every reranker score falls below the cutoff, a semantic leader with cosine similarity of at least 0.35 can be retained. These small hand-written examples informed tuning. They cannot estimate general accuracy.
+
+Each excerpt is independently reconstructed from the account's source document before release. Changed text, missing citations and incorrect passage labels fail verification. This enforces extractive grounding, not factual correctness of uploaded documents. When no passage qualifies, Atlas abstains.

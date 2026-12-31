@@ -531,7 +531,7 @@ async def investigate(
             response["answer"] = (
                 "Available services: "
                 + ", ".join(services)
-                + ". Ask for a failure rate, escalation policy or recovery steps."
+                + ". Ask for a failure rate, escalation policy or recovery steps. [catalog]"
             )
             if topics == ["catalog"]:
                 response["status"] = "catalog"

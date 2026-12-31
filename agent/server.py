@@ -2,10 +2,18 @@ from pathlib import Path
 import json, re, sqlite3
 from mcp.server.fastmcp import FastMCP
 
+from agent.deployments import workflow_failure, related_changes, container_signals
 from agent.functions import catalog, observations, assess, difference
 
 mcp = FastMCP("Atlas")
-for tool in (catalog, assess, difference):
+for tool in (
+    catalog,
+    assess,
+    difference,
+    workflow_failure,
+    related_changes,
+    container_signals,
+):
     mcp.tool()(tool)
 root = Path(__file__).resolve().parents[1] / "knowledge"
 db = sqlite3.connect(":memory:", check_same_thread=False)

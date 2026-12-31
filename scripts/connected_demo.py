@@ -79,6 +79,10 @@ def main():
                 PULSE_TRACES_URL="http://127.0.0.1:18081/v1/traces",
                 REDIS_URL=f"redis://:{secret}@127.0.0.1:16389/0",
             )
+            dense = all(
+                (atlas / "models" / model / "model.safetensors").exists()
+                for model in ("sentence-transformers", "cross-encoder")
+            )
             launch(
                 atlas,
                 ".venv/bin/python",
@@ -89,6 +93,7 @@ def main():
                 "--port",
                 "18770",
                 **data,
+                ATLAS_DENSE="1" if dense else "0",
                 DATABASE_URL="sqlite:///" + str(base / "atlas.db"),
             )
             settings = dict(

@@ -9,11 +9,21 @@ from mcp.client.stdio import stdio_client
 
 
 @asynccontextmanager
-async def connect():
+async def connect(*, deployment=False):
+    keys = (
+        (
+            "ATLAS_ACTIONS_REPO",
+            "ATLAS_ACTIONS_TOKEN",
+            "ATLAS_DOCKER_CONTAINER",
+            "ATLAS_USE_GH_CLI",
+        )
+        if deployment
+        else ("ATLAS_PULSE_DB",)
+    )
     params = StdioServerParameters(
         command=sys.executable,
         args=["-m", "agent.server"],
-        env={k: os.environ[k] for k in ("ATLAS_PULSE_DB",) if k in os.environ},
+        env={k: os.environ[k] for k in keys if k in os.environ},
     )
     async with stdio_client(params) as streams, ClientSession(*streams) as session:
         await session.initialize()

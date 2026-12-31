@@ -303,7 +303,7 @@
     "source": "Simulated data",
     "status": "verified",
     "model_route": "docs",
-    "answer": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]\nCheckout \u2014 Escalate. [checkout.policy + checkout.rate]\nCheckout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]\nCheckout failed 12 of 150 requests (8%). [metrics.json#checkout]\nSearch failed 3 of 300 requests (1%). [metrics.json#search]\nSearch \u2014 Within policy. [search.policy + search.rate]\nCheckout minus Search is +7 percentage points. [checkout.rate + search.rate]",
+    "answer": "Search policy. Escalate when the failure rate exceeds 2% over ten minutes. [search.md#1]\nCheckout — Escalate. [checkout.policy + checkout.rate]\nCheckout policy. Escalate when the failure rate exceeds 5% over ten minutes. [checkout.md#1]\nCheckout failed 12 of 150 requests (8%). [metrics.json#checkout]\nSearch failed 3 of 300 requests (1%). [metrics.json#search]\nSearch — Within policy. [search.policy + search.rate]\nCheckout minus Search is +7 percentage points. [checkout.rate + search.rate]",
     "results": {
       "checkout.counts": {
         "failed": 12,
@@ -546,6 +546,99 @@
       "topics": [
         "recovery"
       ]
+    }
+  },
+  {
+    "question": "Why did the latest deployment fail?",
+    "answer": "Latest failed workflow ran on da13c84fda. [Sample run 1842]\nStep 4 failed. A dependency was missing. Check the dependency lockfile and image build stage. [Sample run 1842 / job 27]\nAssociated PRs: #42. Changed files by category: 1 dependencies, 2 source. Association alone does not establish cause. [Sample commit da13c84fda]\nA dependency was missing. Check the dependency lockfile and image build stage. [Sample Docker logs / last 30 min]",
+    "plan": [
+      {
+        "id": "workflow_failure",
+        "worker": "Deployment diagnostics",
+        "needs": []
+      },
+      {
+        "id": "container_signals",
+        "worker": "Deployment diagnostics",
+        "needs": []
+      },
+      {
+        "id": "related_changes",
+        "worker": "Deployment diagnostics",
+        "needs": [
+          "workflow_failure"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "task": "workflow_failure",
+        "function": "workflow_failure",
+        "arguments": {},
+        "result": {
+          "state": "sample",
+          "run": 1842,
+          "sha": "da13c84fda13c84fda13c84fda13c84fda13c84f",
+          "jobs": [
+            {
+              "id": 27,
+              "step": 4,
+              "signals": [
+                "missing-module"
+              ]
+            }
+          ]
+        },
+        "worker": "Deployment diagnostics",
+        "attempt": 1,
+        "status": "ok",
+        "ms": 3
+      },
+      {
+        "task": "container_signals",
+        "function": "container_signals",
+        "arguments": {},
+        "result": {
+          "state": "sample",
+          "signals": [
+            "missing-module"
+          ]
+        },
+        "worker": "Deployment diagnostics",
+        "attempt": 1,
+        "status": "ok",
+        "ms": 3
+      },
+      {
+        "task": "related_changes",
+        "function": "related_changes",
+        "arguments": {
+          "sha": "da13c84fda13c84fda13c84fda13c84fda13c84f"
+        },
+        "result": {
+          "state": "sample",
+          "prs": [
+            42
+          ],
+          "areas": {
+            "dependencies": 1,
+            "source": 2
+          }
+        },
+        "worker": "Deployment diagnostics",
+        "attempt": 1,
+        "status": "ok",
+        "ms": 2
+      }
+    ],
+    "rounds": [],
+    "ms": 5,
+    "source": "Simulated deployment",
+    "status": "verified",
+    "evaluation": {
+      "verdict": "pass",
+      "matched": 4,
+      "expected": 4
     }
   }
 ]
