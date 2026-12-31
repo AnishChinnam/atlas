@@ -483,7 +483,15 @@ async def reflect(q, claims, generator):
 
 
 async def investigate(
-    session, q, memory, key, select=choose, route=model_route, generator=None, emit=None
+    session,
+    q,
+    memory,
+    key,
+    select=choose,
+    route=model_route,
+    generator=None,
+    emit=None,
+    policy=None,
 ):
     started = time.monotonic()
     schemas = {
@@ -535,7 +543,7 @@ async def investigate(
             controls.phase("generation")
             from .gateway import configured
 
-            writer = configured(generator or Generator())
+            writer = configured(generator or Generator(), policy)
             answer, rounds = await reflect(q, claims, writer)
             if hasattr(writer, "trace"):
                 response["gateway"] = writer.trace

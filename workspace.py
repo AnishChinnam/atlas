@@ -116,29 +116,40 @@ def create(url=None, *, use_models=None):
         models = use_models
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.state.engine = engine
-    hosts=["localhost","127.0.0.1","testserver"]
+    hosts = ["localhost", "127.0.0.1", "testserver"]
     render_demo = os.getenv("ATLAS_RENDER_DEMO") == "1"
-    public_host = os.environ["RENDER_EXTERNAL_HOSTNAME"] if render_demo else os.getenv("ATLAS_PUBLIC_HOST")
-    if public_host:
-        if not re.fullmatch(r"[a-z0-9.-]+", public_host):raise ValueError("Set a single hostname")
-        hosts.append(public_host)
-    app.add_middleware(
-        TrustedHostMiddleware, allowed_hosts=hosts
+    public_host = (
+        os.environ["RENDER_EXTERNAL_HOSTNAME"]
+        if render_demo
+        else os.getenv("ATLAS_PUBLIC_HOST")
     )
+    if public_host:
+        if not re.fullmatch(r"[a-z0-9.-]+", public_host):
+            raise ValueError("Set a single hostname")
+        hosts.append(public_host)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
     @app.get("/healthz")
     async def healthz():
-        return {"status":"ready"}
+        return {"status": "ready"}
 
     @app.middleware("http")
     async def guard(req: Request, call_next):
         # Render terminates TLS before forwarding requests to the private container.
-        if render_demo and req.headers.get("host")==public_host:
-            if req.headers.get("x-forwarded-proto","").split(",")[0].strip()!="https" and req.scope["path"]!="/healthz":
-                return JSONResponse({"detail":"HTTPS required"},403)
-            req.scope["scheme"]="https"
-        if public_host and req.url.hostname==public_host and req.url.scheme!="https":
-            return JSONResponse({"detail":"HTTPS required"},403)
+        if render_demo and req.headers.get("host") == public_host:
+            if (
+                req.headers.get("x-forwarded-proto", "").split(",")[0].strip()
+                != "https"
+                and req.scope["path"] != "/healthz"
+            ):
+                return JSONResponse({"detail": "HTTPS required"}, 403)
+            req.scope["scheme"] = "https"
+        if (
+            public_host
+            and req.url.hostname == public_host
+            and req.url.scheme != "https"
+        ):
+            return JSONResponse({"detail": "HTTPS required"}, 403)
         if req.url.path.startswith("/api/") and req.method != "GET":
             if req.headers.get("x-atlas") != "1" or req.headers.get(
                 "origin", str(req.base_url).rstrip("/")
@@ -439,10 +450,24 @@ def create(url=None, *, use_models=None):
         if library and not files:
             fail(400, "Upload a document first.")
 
+        policy = None
+        if cache is not None:
+            from agent.policy import Policy
+
+            policy = Policy(cache, user)
+            try:
+                allowed = await asyncio.to_thread(policy.admit)
+            except redis.RedisError:
+                fail(503, "Admission service temporarily unavailable.")
+            if not allowed:
+                fail(429, "Account request limit reached.")
+
         async def stream():
             queue = asyncio.Queue()
             meter = controls.Meter(limits, rate)
             attempts = []
+            spans = []
+            started_ns = time.time_ns()
 
             def trace(status, reason=None):
                 report = meter.report(status, reason)
@@ -456,12 +481,21 @@ def create(url=None, *, use_models=None):
 
             def emit(kind, value):
                 if kind == "tool":
+                    spans.append(
+                        (
+                            value["function"],
+                            time.time_ns(),
+                            value["ms"],
+                            value["status"],
+                        )
+                    )
                     attempts.append(
                         {k: value[k] for k in ("task", "attempt", "status", "ms")}
                     )
                 queue.put_nowait(dict(kind=kind, value=value))
 
             async def work():
+                completed = False
                 token = controls.current.set(meter)
                 try:
                     meter.stage("input_check")
@@ -519,7 +553,13 @@ def create(url=None, *, use_models=None):
                             )
                             async with connect() as session:
                                 result = await investigate(
-                                    session, q, memory, tid, emit=emit, **opts
+                                    session,
+                                    q,
+                                    memory,
+                                    tid,
+                                    emit=emit,
+                                    policy=policy,
+                                    **opts,
                                 )
                         meter.check()
                         if result["status"] == "blocked":
@@ -570,6 +610,7 @@ def create(url=None, *, use_models=None):
                                 n=now,
                                 p=json.dumps(result),
                             )
+                        completed = True
                         emit("done", dict(thread=tid, result=result))
                 except (Exception, asyncio.CancelledError) as exc:
                     reason = controls.failure(exc)
@@ -600,6 +641,19 @@ def create(url=None, *, use_models=None):
                         f"Run {status} at {report['stage']}: {reason.replace('_', ' ')}. Trace {meter.id[:10]}.",
                     )
                 finally:
+                    from agent.telemetry import emit as publish
+
+                    parent = publish("investigate", started_ns, completed, meter.id)
+                    if parent:
+                        for name, end, ms, outcome in spans:
+                            publish(
+                                name,
+                                max(started_ns, end - int(ms * 1e6)),
+                                outcome == "ok",
+                                meter.id,
+                                parent,
+                                end,
+                            )
                     controls.current.reset(token)
                     queue.put_nowait(None)
 
