@@ -24,9 +24,8 @@
     if (!e.key || e.key === key) read();
   });
   const icons = {
-    light:
-      '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
-    dark: '<path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/>',
+    rays:
+      '<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
     system:
       '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/>',
   };
@@ -63,6 +62,14 @@
   @media(max-width:1050px){.trigger span{display:none}.trigger{padding:0;width:40px}}
   @media(max-width:390px){dialog{padding:19px 14px}.choices{gap:7px}}
   @media(prefers-reduced-motion:no-preference){dialog[open]{animation:enter .16s ease-out}@keyframes enter{from{opacity:0;transform:translateY(6px)}}}
+  .monitor,.sky,.rays{transform-origin:center}
+  [data-appearance=system] .sky,[data-appearance=dark] .rays,.trigger:not([data-appearance=system]) .monitor{opacity:0;scale:.6}
+  [data-appearance=dark] .orb{d:path("M11 3C8 10 14 16 21 14C17 26 0 18 5 8Q7 4 11 3Z")}
+  @media(prefers-reduced-motion:no-preference){
+    .orb{transition:d 180ms ease-out}
+    .monitor,.sky,.rays{transition:opacity 140ms,scale 180ms}
+    button:active{scale:.97}button{transition:scale 100ms}
+  }
   </style>
   <button class="trigger" type="button" aria-label="Appearance" aria-haspopup="dialog" title="Appearance"><span>Appearance</span></button>
   <dialog aria-labelledby="appearance-title"><button type="button" class="close" aria-label="Close appearance">${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>
@@ -104,8 +111,14 @@
       if (!this.shadowRoot) return;
       this.toggleAttribute("dark", root.dataset.theme === "dark");
       const trigger = this.shadowRoot.querySelector(".trigger");
-      trigger.querySelector("svg")?.remove();
-      trigger.insertAdjacentHTML("afterbegin", icon(icons[mode]));
+      trigger.dataset.appearance = mode;
+      if (!trigger.querySelector("svg")) {
+        trigger.insertAdjacentHTML("afterbegin", icon(
+          '<g class="monitor">' + icons.system + '</g>' +
+          '<g class="sky"><path class="orb" d="M12 8C17 8 17 16 12 16C7 16 7 8 12 8Q12 8 12 8Z"/>' +
+          '<g class="rays">' + icons.rays + '</g></g>'
+        ));
+      }
       this.shadowRoot
         .querySelectorAll("[data-mode]")
         .forEach((b) =>
