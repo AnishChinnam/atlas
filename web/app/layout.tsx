@@ -12,6 +12,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script src="/atlas/appearance.js" />
         <script defer src="/atlas/relief.js" />
         <script defer src="/atlas/cover.js" />
+        <link rel="stylesheet" href="/atlas/motion.css" />
+        <script defer src="/atlas/motion.js" />
       </head>
       <body>{children}</body>
     </html>

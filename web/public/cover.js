@@ -123,7 +123,11 @@
     @media(max-height:700px) and (max-width:820px){.facts svg{display:none}.facts{padding-top:9px}.foot p{font-size:18px}.foot{gap:10px}}
     @media(max-height:570px){.facts{display:none}.foot{bottom:5%}.mast{top:0}.foot p{font-size:18px}}
     @media(max-width:360px){.foot button{padding:13px 10px;font-size:13px}.actions{gap:10px}}
-</style><section aria-label="Atlas"><div class="frame"><div class="photo"></div><div class="title" role="heading" aria-level="1">Atlas</div><div class="front"></div></div>
+@media(prefers-reduced-motion:no-preference){
+    .actions button{transition:translate 140ms ease-out,scale 160ms ease-out,background-color 160ms}
+    .actions button:active{scale:.97;transition-duration:100ms}
+   }
+   </style><section aria-label="Atlas"><div class="frame"><div class="photo"></div><div class="title" role="heading" aria-level="1">Atlas</div><div class="front"></div></div>
    <div class="mast"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 19 10 4l4 7 2-3 7 11H1Zm6 0 6-10"/></svg>Incident research</span><a href="https://github.com/AnishChinnam/atlas" target="_blank" rel="noopener">Source code<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><div class="beam"></div><div class="foot"><p>Trace a service failure from the first alert to the evidence.</p><div class="actions"><button type="button">Explore Atlas <span aria-hidden="true">↓</span></button><a class="shortcut" href="https://github.com/AnishChinnam/atlas/blob/main/docs/routing-robustness.md">Read the study ↗</a></div></div><div class="facts"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5M5 8h14v3a7 7 0 0 1-14 0ZM12 18v4"/></svg>6 MCP tools</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h3"/></svg>240 test questions</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V10m0 6L4 8V4m8 12 8-8V4M12 7V3"/></svg>3 tool routes</span></div></section>`;
    this.watch=new IntersectionObserver(([entry])=>this.toggleAttribute("resting",!entry.isIntersecting));
    this.watch.observe(this);
