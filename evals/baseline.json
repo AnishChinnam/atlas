@@ -1,0 +1,66 @@
+[
+  {
+    "question": "What is the checkout failure rate?",
+    "correct": true,
+    "ms": 318.2,
+    "tokens": 79,
+    "usd": 7.9e-05,
+    "route": "docs"
+  },
+  {
+    "question": "What is the search failure rate?",
+    "correct": true,
+    "ms": 323.81,
+    "tokens": 78,
+    "usd": 7.8e-05,
+    "route": "docs"
+  },
+  {
+    "question": "Explain checkout policy",
+    "correct": true,
+    "ms": 343.44,
+    "tokens": 77,
+    "usd": 7.7e-05,
+    "route": "docs"
+  },
+  {
+    "question": "Explain search policy",
+    "correct": true,
+    "ms": 836.08,
+    "tokens": 77,
+    "usd": 7.7e-05,
+    "route": "docs"
+  },
+  {
+    "question": "How does checkout recover?",
+    "correct": true,
+    "ms": 904.75,
+    "tokens": 73,
+    "usd": 7.3e-05,
+    "route": "docs"
+  },
+  {
+    "question": "How does search recover?",
+    "correct": true,
+    "ms": 295.53,
+    "tokens": 73,
+    "usd": 7.3e-05,
+    "route": "docs"
+  },
+  {
+    "question": "Compare checkout and search against policy and include recovery",
+    "correct": true,
+    "ms": 4099.01,
+    "tokens": 952,
+    "usd": 0.000952,
+    "route": "both"
+  },
+  {
+    "question": "Check inventory",
+    "correct": true,
+    "ms": 11.15,
+    "tokens": 2,
+    "usd": 2e-06,
+    "route": "docs"
+  }
+]
