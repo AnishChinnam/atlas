@@ -1,5 +1,9 @@
 # Atlas
 
+[![Portfolio regression](https://github.com/AnishChinnam/atlas/actions/workflows/verify.yml/badge.svg)](https://github.com/AnishChinnam/atlas/actions/workflows/verify.yml) [![Model quality](https://github.com/AnishChinnam/atlas/actions/workflows/evaluate.yml/badge.svg)](https://github.com/AnishChinnam/atlas/actions/workflows/evaluate.yml)
+
+**Atlas investigates production incidents with a multi-agent system.** A planner routes each question to workers that search runbooks with BM25, compute service metrics and check policy. Answers cite the evidence they used. Nine MCP tools sit behind a Next.js and FastAPI interface with voice follow-ups. A GitHub Actions evaluation checks each change for accuracy, latency and cost regressions. A fine-tuned router improved on its initial holdout but did not hold up on 1,440 new prompts; see the [routing-robustness study](docs/routing-robustness.md).
+
 [Open live Atlas](https://atlas-bhanuac.onrender.com/atlas/workspace/) · [Deploy your own temporary demo on Render](https://render.com/deploy?repo=https://github.com/AnishChinnam/atlas) · Choose the Free instance only. Simulated metrics and deterministic evidence selection run without a model API. The demo keeps its SQLite database on ephemeral disk. Use sample data only.
 
 [Watch the short walkthrough](docs/walkthrough.mp4)
