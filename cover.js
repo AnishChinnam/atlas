@@ -4,11 +4,23 @@
  const type=new FontFace("CoverDisplay","url("+new URL("display.ttf",base)+")");
  document.fonts.add(type);
  type.load().catch(()=>{ /* system fallback keeps the title visible offline */ });
+ document.addEventListener("click",event=>{
+   if(!event.target.closest?.("[data-atlas-home]"))return;
+   document.querySelector("project-cover")?.showTitle();
+ });
  customElements.define("project-cover",class extends HTMLElement {
+  showTitle(){
+   this.returning=true;
+   this.style.removeProperty("display");
+   if(!this.shadowRoot)this.connectedCallback();
+   this.tabIndex=-1;
+   this.focus({preventScroll:true});
+   this.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
+  }
   connectedCallback(){
    if(this.shadowRoot)return;
    // Keep the opening scene on external arrivals, not on workspace/lab transitions.
-   if(document.referrer){
+   if(!this.returning && document.referrer){
      const from=new URL(document.referrer);
      if(from.origin===location.origin && from.pathname!==location.pathname &&
         ['/atlas/','/atlas/workspace/','/lab','/lab/'].includes(from.pathname)){
