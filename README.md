@@ -6,7 +6,9 @@ Investigate failed deployments and service incidents by voice or text. Follow th
 
 [Interactive replay](https://anishchinnam.github.io/atlas/workspace/) · [Live workspace](https://atlas-bhanuac.onrender.com/atlas/workspace/) · [Evaluation report](https://anishchinnam.github.io/atlas/)
 
-## Run locally on Linux or macOS
+## Run locally with Docker
+
+GitHub Actions verifies startup on Linux. Docker startup on macOS remains unverified.
 
 From the repository root with Docker running, use `make local`. Open [localhost:8770](http://127.0.0.1:8770) and create a local account. The first run builds the frontend and Python image. No model key is required. `docker stop atlas-local` stops the server. The named Docker volume keeps the SQLite database.
 
