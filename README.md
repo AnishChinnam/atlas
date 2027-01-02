@@ -6,6 +6,19 @@ Investigate failed deployments and service incidents by voice or text. Follow th
 
 [Interactive replay](https://anishchinnam.github.io/atlas/workspace/) · [Live workspace](https://atlas-bhanuac.onrender.com/atlas/workspace/) · [Evaluation report](https://anishchinnam.github.io/atlas/)
 
+[240 public cases](results/public-cases.jsonl) include the exact prompt, expected route, expected evidence keys and every recorded prediction. Rebuild with `python -m evals.public_cases` from the [saved measurements](results/strategies.json). These are synthetic checkout and search questions, not production incidents.
+
+| Task | Correct out of 240 |
+|---|---|
+| Route selection | Pythia-70M 80, Pythia with LoRA 87, Qwen2.5-0.5B-Instruct 80 |
+| Exact evidence set | Direct 45, serial 200, workers 200, reflection 240, uncapped 240 |
+
+The five execution modes use the saved LoRA choice, not a full cross-product of models and modes. Reflection repairs omitted claims in a capped draft. Returning all claims matches it here. Neither result measures unrestricted answer quality.
+
+[Recorded investigation](https://anishchinnam.github.io/atlas/workspace/) showing ten calls, including repeat uses of the nine available tools.
+
+<img src="docs/call-trace.png" alt="Checkout and search trace from catalog lookup through comparison" width="650">
+
 ## Run locally with Docker
 
 GitHub Actions verifies startup on Linux. Docker startup on macOS remains unverified.
