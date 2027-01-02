@@ -349,9 +349,21 @@ function training(){
  <div class="panel table" style="margin-top:20px"><h2>Held-out predictions</h2><table><thead><tr><th>Prompt</th><th>Expected</th><th>Base</th><th>LoRA</th></tr></thead><tbody>${c.after.predictions.map((r,i)=>'<tr><td>'+esc(r.question)+'</td><td>'+r.expected+'</td><td>'+c.before.predictions[i].prediction+'</td><td><span class="tag '+(r.expected===r.prediction?'':'warning')+'">'+r.prediction+'</span></td></tr>').join('')}</tbody></table></div>`
 }
 function inspect(i){live=null;last=D.benchmark.cases[i];render(0);if(window.scrollY>0)document.querySelector("main").scrollIntoView()}
+function routingChecks(report){
+ if(!report)return '';
+ const {screening,baseline,optimized}=report;
+ const correct=screening.filter(r=>r.actual===r.expected).length;
+ const valid=optimized.calls.filter(c=>c.valid).length;
+ return `<section class="panel table" style="margin-top:20px">
+ <div class="row"><h2>Safety and cost checks</h2><small>Offline fixtures</small></div>
+ <p class="notice">Screening matched ${correct} of ${screening.length} expected decisions. The router returned complete rankings in ${valid} of ${optimized.calls.length} scenarios.</p>
+ <table><thead><tr><th>Provider order</th><th>Attempts</th><th>Reserved µUSD</th></tr></thead>
+ <tbody>${[baseline,optimized].map((r,i)=>'<tr><td>'+(i?'Lowest eligible cost':'Fixed order')+'</td><td>'+r.calls.reduce((n,c)=>n+c.models.length,0)+'</td><td>'+r.reserved_microusd+'</td></tr>').join('')}</tbody></table>
+ <small>Simulated reservations for four requests. No paid calls were made.</small></section>`;
+}
 function evaluation(){
  const b=D.benchmark,n=b.cases.length,score=rows=>rows.filter(r=>r.verification==='complete').length+' / '+rows.filter(r=>r.generated_draft).length;
- return stats([['Route selection',b.scores.route+' / '+n,'Final plan including explicit rules'],['MCP tool use',b.scores.tools+' / '+n,'Expected set of calls'],['Answer checks',b.scores.facts+' / '+n,'Expected substrings in tool answer']])+`<section class="panel table"><div class="row"><h2>Regression cases</h2><small>Click a question to inspect</small></div><div class="notice">Exact draft matches &nbsp; · &nbsp; Free generation <b>${score(D.free.cases)}</b> &nbsp; · &nbsp; Constrained <b>${score(b.cases)}</b><p>Strict matching rejects paraphrases. Constrained generation selects from supplied evidence, so this measures format compliance, not independent factual reasoning.</p></div><table><thead><tr><th>Question</th><th>Route</th><th>Tools</th><th>Answer</th><th>Draft</th><th>Runtime</th></tr></thead><tbody>${b.cases.map((r,i)=>'<tr><td><button class="case" onclick="inspect('+i+')">'+esc(r.question)+'</button></td><td>'+r.plan+'</td><td>'+r.tools.length+'</td><td>'+(r.checks.facts?'Pass':'Fail')+'</td><td><span class="tag '+(r.verification==='unverified'?'warning':'')+'">'+r.verification+'</span></td><td>'+r.ms+' ms</td></tr>').join('')}</tbody></table></section>`
+ return stats([['Route selection',b.scores.route+' / '+n,'Final plan including explicit rules'],['MCP tool use',b.scores.tools+' / '+n,'Expected set of calls'],['Answer checks',b.scores.facts+' / '+n,'Expected substrings in tool answer']])+`<section class="panel table"><div class="row"><h2>Regression cases</h2><small>Click a question to inspect</small></div><div class="notice">Exact draft matches &nbsp; · &nbsp; Free generation <b>${score(D.free.cases)}</b> &nbsp; · &nbsp; Constrained <b>${score(b.cases)}</b><p>Strict matching rejects paraphrases. Constrained generation selects from supplied evidence, so this measures format compliance, not independent factual reasoning.</p></div><table><thead><tr><th>Question</th><th>Route</th><th>Tools</th><th>Answer</th><th>Draft</th><th>Runtime</th></tr></thead><tbody>${b.cases.map((r,i)=>'<tr><td><button class="case" onclick="inspect('+i+')">'+esc(r.question)+'</button></td><td>'+r.plan+'</td><td>'+r.tools.length+'</td><td>'+(r.checks.facts?'Pass':'Fail')+'</td><td><span class="tag '+(r.verification==='unverified'?'warning':'')+'">'+r.verification+'</span></td><td>'+r.ms+' ms</td></tr>').join('')}</tbody></table></section>`+routingChecks(D.boundaries)
 }
 fetch('/data').then(r=>r.json()).then(data=>{D=data;last=null;api('context').then(v=>{context=v;render(tab)}).catch(()=>{err='Memory unavailable. Restart Atlas.';render(tab)})}).catch(()=>$('#body').textContent='Could not read run reports. Restart Atlas to reconnect.')
 </script></html>

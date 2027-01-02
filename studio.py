@@ -37,7 +37,7 @@ async def reports(request):
     return JSONResponse(
         {
             k: json.loads(Path("results", k + ".json").read_text())
-            for k in ("benchmark", "free", "training", "causal")
+            for k in ("boundaries", "benchmark", "free", "training", "causal")
         }
     )
 

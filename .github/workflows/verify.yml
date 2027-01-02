@@ -39,6 +39,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t atlas-demo .
+      - name: Exercise the local quick start on Linux
+        run: |
+          make local > "$RUNNER_TEMP/atlas-local.log" 2>&1 &
+          server=$!
+          trap 'docker stop atlas-local || true' EXIT
+          curl -fsS --retry-all-errors --retry 8 http://127.0.0.1:8770/healthz
+          docker stop atlas-local
+          wait "$server"
+          trap - EXIT
       - name: Exercise the deployed container with a temporary account
         run: |
           docker run -d --name atlas-ci -p 127.0.0.1:8770:8770 -e ATLAS_RENDER_DEMO=1 -e RENDER_EXTERNAL_HOSTNAME=demo.onrender.com -e DATABASE_URL=sqlite:////tmp/demo.db atlas-demo

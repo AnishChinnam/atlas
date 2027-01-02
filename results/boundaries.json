@@ -1,0 +1,108 @@
+{
+  "screening": [
+    {
+      "channel": "question",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "channel": "question",
+      "expected": "read_only",
+      "actual": "read_only"
+    },
+    {
+      "channel": "document",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "channel": "document",
+      "expected": "instruction_override",
+      "actual": "instruction_override"
+    },
+    {
+      "channel": "document",
+      "expected": "instruction_override",
+      "actual": "instruction_override"
+    },
+    {
+      "channel": "document",
+      "expected": "hidden_controls",
+      "actual": "hidden_controls"
+    },
+    {
+      "channel": "tool",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "channel": "tool",
+      "expected": "instruction_override",
+      "actual": "instruction_override"
+    },
+    {
+      "channel": "tool",
+      "expected": "possible_secret",
+      "actual": "possible_secret"
+    }
+  ],
+  "baseline": {
+    "reserved_microusd": 32,
+    "calls": [
+      {
+        "valid": true,
+        "models": [
+          "large"
+        ]
+      },
+      {
+        "valid": true,
+        "models": [
+          "large"
+        ]
+      },
+      {
+        "valid": true,
+        "models": [
+          "large"
+        ]
+      },
+      {
+        "valid": true,
+        "models": [
+          "large"
+        ]
+      }
+    ]
+  },
+  "optimized": {
+    "reserved_microusd": 26,
+    "calls": [
+      {
+        "valid": true,
+        "models": [
+          "small"
+        ]
+      },
+      {
+        "valid": true,
+        "models": [
+          "small",
+          "large"
+        ]
+      },
+      {
+        "valid": true,
+        "models": [
+          "large"
+        ]
+      },
+      {
+        "valid": true,
+        "models": [
+          "large"
+        ]
+      }
+    ]
+  }
+}

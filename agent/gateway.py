@@ -9,7 +9,8 @@ from .policy import FAILURE, token
 
 
 class Gateway:
-    def __init__(self, providers, cap, send=httpx.post, policy=None):
+    def __init__(self, providers, cap, send=httpx.post, policy=None, optimize=False):
+        self.optimize = optimize
         self.policy = policy
         self.providers = providers
         self.cap = cap
@@ -21,7 +22,7 @@ class Gateway:
         policy = self.policy
         try:
             if policy:
-                key = policy.ranking(q, claims, feedback, self.providers)
+                key = policy.ranking(q, claims, feedback, [self.optimize, self.providers])
                 hit = policy.db.get(key)
                 if hit:
                     try:
@@ -42,7 +43,18 @@ class Gateway:
 
     def _route(self, q, claims, feedback, key):
         policy = self.policy
-        for p in self.providers:
+        providers = self.providers
+        if self.optimize:
+            # Keep the cheapest compatible candidate first. Retry work can require
+            # a stronger tier even if the original request was short.
+            size = len(json.dumps([q, claims, feedback]).encode())
+            providers = sorted(
+                (p for p in providers
+                 if size <= int(p.get("max_payload_bytes", 1_000_000))
+                 and (not feedback or p.get("accept_revision", True))),
+                key=lambda p: int(p["max_microusd"]),
+            )
+        for p in providers:
             circuit = "atlas:provider:" + token([p["url"], p["model"]])
             url = urlsplit(p["url"])
             if url.scheme != "https" and url.hostname not in ("localhost", "127.0.0.1"):
@@ -88,7 +100,7 @@ class Gateway:
                     ids = json.loads(body["choices"][0]["message"]["content"])
                     if not isinstance(ids, list) or not all(isinstance(k, str) for k in ids):
                         raise ValueError()
-                    if feedback and set(ids) != set(claims):
+                    if (feedback or self.optimize) and sorted(ids) != sorted(claims):
                         break
                     if policy:
                         policy.db.delete(circuit)
@@ -114,5 +126,6 @@ class Gateway:
 def configured(default, policy=None):
     raw = os.getenv("ATLAS_GATEWAY")
     return (
-        Gateway(json.loads(raw), int(os.getenv("ATLAS_RUN_MICROUSD", "0")), policy=policy) if raw else default
+        Gateway(json.loads(raw), int(os.getenv("ATLAS_RUN_MICROUSD", "0")), policy=policy,
+                optimize=os.getenv("ATLAS_COST_ROUTING") == "1") if raw else default
     )

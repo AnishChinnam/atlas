@@ -11,7 +11,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     reports = {
         key: json.loads((ROOT / "results" / f"{key}.json").read_text())
-        for key in ("benchmark", "causal", "training", "free")
+        for key in ("boundaries", "benchmark", "causal", "training", "free")
     }
     page = (ROOT / "ui/index.html").read_text()
     # Reuse the actual case viewer, training plots and evaluation table.
