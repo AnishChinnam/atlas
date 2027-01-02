@@ -97,3 +97,20 @@ html:has(:focus-visible) { scroll-behavior: auto; }
 #body .flow .step p { font-size: 14px; line-height: 1.5; }
 #body .grid .fact { padding-block: 10px; }
 #body .fact + .fact { border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+
+
+/* A drafting grid behind the execution path. */
+#body .panel:has(> .flow) {
+  --ruling: color-mix(in srgb, currentColor 5%, transparent);
+  background-image: linear-gradient(var(--ruling) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ruling) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 16px 16px;
+}
+#body .flow .step b {
+  outline: 1px solid #7295aa;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #102e45;
+}
+#body .flow .step:hover b { background: #184e76; color: white; }
+#body .flow .step:not(:last-child)::after { background: #7099b4; height: auto; border: 0; bottom: -14px; }
