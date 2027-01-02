@@ -84,3 +84,16 @@ html:has(:focus-visible) { scroll-behavior: auto; }
     }
   }
 }
+
+/* Workspace typography and interaction states */
+#body .query .case-nav { font-variant-numeric: tabular-nums; gap: 10px; }
+#body .case-nav :is(button,select) { min-height: 44px; }
+#body .grid .headline { font-size: clamp(24px, 2.4vw, 36px); letter-spacing: -.035em; line-height: 1.14; text-wrap: balance; }
+#body .flow { padding-top: 10px; }
+#body .flow .step { display: grid; grid-template-columns: 36px 1fr; gap: 4px 14px; align-items: start; padding: 14px 0; }
+#body .flow .step b { grid-row: 1 / 3; background: #102e45; color: #ffdfaa; font: 600 13px/1.2 ui-monospace, monospace; z-index: 1; }
+#body .flow .step:not(:last-child)::after { content: ""; position: absolute; inset: 42px auto -16px 16px; width: 2px; background: #94aebb; }
+#body .flow .step :is(h3,p) { margin: 0; grid-column: 2; }
+#body .flow .step p { font-size: 14px; line-height: 1.5; }
+#body .grid .fact { padding-block: 10px; }
+#body .fact + .fact { border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
