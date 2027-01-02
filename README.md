@@ -4,6 +4,8 @@
 
 Investigate failed deployments and service incidents by voice or text. Follow the planner’s decisions, inspect the evidence behind each claim and see why an answer was revised.
 
+[Replay a trace, benchmark the router or investigate a missing import](docs/operations-lab.md)
+
 [Interactive replay](https://anishchinnam.github.io/atlas/workspace/) · [Live workspace](https://atlas-bhanuac.onrender.com/atlas/workspace/) · [Evaluation report](https://anishchinnam.github.io/atlas/)
 
 [240 public cases](results/public-cases.jsonl) include the exact prompt, expected route, expected evidence keys and every recorded prediction. Rebuild with `python -m evals.public_cases` from the [saved measurements](results/strategies.json). These are synthetic checkout and search questions, not production incidents.

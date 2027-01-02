@@ -470,13 +470,14 @@ class Evaluator:
         )
 
 
-async def reflect(q, claims, generator):
+async def reflect(q, claims, generator, rounds=None):
     feedback = None
-    rounds = []
+    if rounds is None:
+        rounds = []
     for _ in range(2):
         draft = await asyncio.to_thread(generator.draft, q, claims, feedback)
         feedback = Evaluator().review(draft, claims)
-        rounds.append(dict(draft=draft, **feedback))
+        rounds.append(dict(draft=[k if k in claims else "<invalid>" for k in draft], **feedback))
         if feedback["accepted"]:
             return "\n".join(claims[k] for k in draft), rounds
     raise Rejected("Incomplete answer after revision")
@@ -544,9 +545,10 @@ async def investigate(
             from .gateway import configured
 
             writer = configured(generator or Generator(), policy)
-            answer, rounds = await reflect(q, claims, writer)
             if hasattr(writer, "trace"):
                 response["gateway"] = writer.trace
+                response["routing_decisions"] = getattr(writer, "decisions", [])
+            answer, rounds = await reflect(q, claims, writer, response["rounds"])
             controls.phase("output_check")
             evaluation = controls.check_answer(answer, claims.values())
             response.update(

@@ -53,6 +53,7 @@ jobs:
         run: |
           docker run --name atlas-diagnostic atlas-demo python -c 'print("connection refused")'
           python3 -m pip install httpx
+          python3 -c "from agent.support import reproduce; assert reproduce('atlas_missing_fixture', docker=True); assert not reproduce('httpx', docker=True)"
           ATLAS_DOCKER_CONTAINER=atlas-diagnostic python3 -c 'from agent.deployments import container_signals; assert container_signals()==dict(state="ok",signals=["connection-refused"])'
       - if: failure()
         run: docker logs atlas-ci || true
