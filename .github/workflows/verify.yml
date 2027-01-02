@@ -41,13 +41,9 @@ jobs:
       - run: docker build -t atlas-demo .
       - name: Exercise the local quick start on Linux
         run: |
-          make local > "$RUNNER_TEMP/atlas-local.log" 2>&1 &
-          server=$!
-          trap 'docker stop atlas-local || true' EXIT
-          curl -fsS --retry-all-errors --retry 8 http://127.0.0.1:8770/healthz
-          docker stop atlas-local
-          wait "$server"
-          trap - EXIT
+          make local
+          trap 'docker logs atlas-local || true; docker stop atlas-local || true' EXIT
+          curl -fsS --retry-all-errors --retry 6 http://127.0.0.1:8770/healthz
       - name: Exercise the deployed container with a temporary account
         run: |
           docker run -d --name atlas-ci -p 127.0.0.1:8770:8770 -e ATLAS_RENDER_DEMO=1 -e RENDER_EXTERNAL_HOSTNAME=demo.onrender.com -e DATABASE_URL=sqlite:////tmp/demo.db atlas-demo
@@ -59,4 +55,4 @@ jobs:
           python3 -m pip install httpx
           ATLAS_DOCKER_CONTAINER=atlas-diagnostic python3 -c 'from agent.deployments import container_signals; assert container_signals()==dict(state="ok",signals=["connection-refused"])'
       - if: failure()
-        run: docker logs atlas-ci
+        run: docker logs atlas-ci || true

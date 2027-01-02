@@ -17,4 +17,4 @@ replay:
 .PHONY: local
 local:
 	docker build -t atlas-local .
-	docker run --rm --init --name atlas-local -p 127.0.0.1:8770:8770 -v atlas-local-state:/app/.state atlas-local
+	docker run -d --rm --init --name atlas-local -p 127.0.0.1:8770:8770 -v atlas-local-state:/app/.state atlas-local

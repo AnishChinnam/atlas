@@ -88,7 +88,7 @@ The scripted policy replays a known fix, so its results show that the pipeline w
 
 ## Python practice
 
-Start with [the recall exercises](practice/README.md). The reference solutions have separate tests.
+Start with [the recall exercises](../practice/README.md). The reference solutions have separate tests.
 
 ## Interactive interface
 

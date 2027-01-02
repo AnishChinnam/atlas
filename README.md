@@ -8,7 +8,7 @@ Investigate failed deployments and service incidents by voice or text. Follow th
 
 ## Run locally on Linux or macOS
 
-From the repository root with Docker running, use `make local`. Open [localhost:8770](http://127.0.0.1:8770) and create a local account. The first run builds the frontend and Python image. No model key is required. Ctrl+C stops the server. The named Docker volume keeps the SQLite database.
+From the repository root with Docker running, use `make local`. Open [localhost:8770](http://127.0.0.1:8770) and create a local account. The first run builds the frontend and Python image. No model key is required. `docker stop atlas-local` stops the server. The named Docker volume keeps the SQLite database.
 
 ## What runs
 
