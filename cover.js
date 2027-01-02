@@ -6,16 +6,16 @@
  type.load().catch(()=>{ /* system fallback keeps the title visible offline */ });
  document.addEventListener("click",event=>{
    if(!event.target.closest?.("[data-atlas-home]"))return;
-   document.querySelector("project-cover")?.showTitle();
+   document.querySelector("project-cover")?.showTitle(event.detail===0);
  });
  customElements.define("project-cover",class extends HTMLElement {
-  showTitle(){
+  showTitle(immediate=false){
    this.returning=true;
    this.style.removeProperty("display");
    if(!this.shadowRoot)this.connectedCallback();
    this.tabIndex=-1;
    this.focus({preventScroll:true});
-   this.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
+   this.scrollIntoView({block:"start",behavior:immediate||matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
   }
   connectedCallback(){
    if(this.shadowRoot)return;
@@ -40,9 +40,9 @@
     .actions{display:flex;align-items:center;gap:clamp(14px,2vw,36px)}
     .shortcut{font:500 15px/1.25 system-ui,sans-serif;color:inherit;white-space:nowrap;text-decoration:none;position:relative;padding:12px 0}
     .shortcut:after{content:'';position:absolute;bottom:6px;left:0;right:0;height:1px;background:currentColor;transform-origin:left;transform:scaleX(.28)}
-    .shortcut:hover:after,.shortcut:focus-visible:after{transform:scaleX(1)}
+    .shortcut:focus-visible:after{transform:scaleX(1)}
     .foot button{box-shadow:0 4px 20px #040e1814}
-    @media(prefers-reduced-motion:no-preference){.shortcut:after{transition:transform .32s ease}.foot button{transition:transform .3s}.foot button:hover{transform:translateY(-3px)}}
+    @media(prefers-reduced-motion:no-preference){.shortcut:after{transition:transform .32s ease}}
     @media(max-width:820px){.foot{flex-direction:column;gap:14px}.foot p{text-align:center}}
     @media(max-width:450px){.shortcut{font-size:13px}.foot button{gap:9px;padding:13px 15px;font-size:14px}.actions{gap:16px}}
     @media(max-width:359px){.actions{gap:10px}.foot button{font-size:13px;padding:10px 11px}.shortcut{font-size:12px}}
@@ -56,10 +56,10 @@
     @media(max-width:650px){.foot{flex-direction:column;gap:20px;bottom:6%}.foot p{text-align:center}.title{top:18%}button{padding:14px 20px}}
     @media(prefers-reduced-motion:no-preference){
       .beam{animation:cross 1.85s .3s cubic-bezier(.32,.1,.32,1) both}
-      
+
       .foot{animation:rise .85s .22s cubic-bezier(.19,.82,.26,1) backwards}
       button span{transition:transform .3s}
-      button:hover span{transform:translateY(4px)}
+
       @keyframes cross{from{transform:translateX(-115%)}to{transform:translateX(115%)}}
       @keyframes rise{from{opacity:0;transform:translateY(30px)}}
       @supports(animation-timeline:view()){
@@ -67,7 +67,7 @@
         @keyframes drift{to{transform:translateY(7%)}}
       }
     }
-    
+
     .frame{background:linear-gradient(#031326,#0756a4 51%,#031326)}
     .photo,.front{inset:auto;top:19%;left:63%;width:max(216vw,262svh);aspect-ratio:3;transform:translateX(-76.7%);background:url("${new URL('ridge.webp',base)}") center/100% 100% no-repeat}
     @media(prefers-reduced-motion:no-preference){
@@ -82,7 +82,7 @@
     .title{font-size:min(32vw,46svh);top:3%;letter-spacing:-.045em}
     @media(max-width:750px){.title{font-size:38vw;top:18%}.front,.photo{top:26%;left:72%;width:228svh}}
     @media(max-aspect-ratio:1/2){.title{top:23%}}
-    
+
 
     .mast,.facts{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:5;font:500 clamp(13px,1.05vw,17px)/1.2 system-ui,sans-serif;letter-spacing:-.018em}
     .mast{top:max(1.6%,env(safe-area-inset-top))}
@@ -98,16 +98,24 @@
     .foot button{border-radius:9px;position:relative;overflow:hidden;padding:17px 23px}
     .foot button:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff7,transparent 75%);transform:translateX(-110%)}
     .foot .shortcut{font-size:15px}
-    :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:5px}
+    .mast a,.actions :is(button,a){min-height:44px;box-sizing:border-box}
+    .actions a{display:inline-flex;align-items:center}
+    .mast:focus-within,.foot:focus-within{animation:none}
+    :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:3px;box-shadow:0 0 0 4px #fff,0 0 0 6px #111;transition:none}
+    .shortcut:focus-visible:after{transition:none}
     section:after{content:"";position:absolute;inset:49% 0 0;background:linear-gradient(transparent,#031326 84%);pointer-events:none}
     @media(prefers-reduced-motion:no-preference){
       .mast{animation:rise .65s ease-out backwards}
       .facts span{animation:rise .7s .38s cubic-bezier(.2,.75,.2,1) backwards}
       .facts span:nth-child(2){animation-delay:.48s}
       .facts span:nth-child(3){animation-delay:.58s}
-      .foot button:hover:before,.foot button:focus-visible:before{transform:translateX(110%);transition:transform .62s}
+      @media(hover:hover) and (pointer:fine){
+        .shortcut:hover:after{transform:scaleX(1)}
+        button:hover span{transform:translateY(3px)}
+        .foot button:hover:before{transform:translateX(110%);transition:transform .38s}
       .mast a svg{transition:transform .2s}
       .mast a:hover svg{transform:translate(2px,-2px)}
+      }
     }
     @media(max-width:820px){
       .mast{top:max(6px,env(safe-area-inset-top));font-size:13px}
@@ -124,15 +132,15 @@
     @media(max-height:570px){.facts{display:none}.foot{bottom:5%}.mast{top:0}.foot p{font-size:18px}}
     @media(max-width:360px){.foot button{padding:13px 10px;font-size:13px}.actions{gap:10px}}
 @media(prefers-reduced-motion:no-preference){
-    .actions button{transition:translate 140ms ease-out,scale 160ms ease-out,background-color 160ms}
-    .actions button:active{scale:.97;transition-duration:100ms}
+    .actions button{transition:translate 140ms ease-out,scale 150ms ease-out,background-color 160ms}
+    .actions button:active{scale:.97;transition-duration:150ms}
    }
     .mast{animation:none;top:0}
     .mast>span{padding-top:12px}
     .mast a{background:#ffedcf;color:#061a2e;padding:9px 18px;border-radius:0 0 18px 18px;gap:12px}
     @media(prefers-reduced-motion:no-preference){
       .mast a{transition:padding .35s cubic-bezier(.2,.8,.2,1),border-radius .3s}
-      .mast a:is(:hover,:focus-visible){padding:15px 28px;border-radius:0 0 26px 26px}
+      @media(hover:hover) and (pointer:fine){.mast a:hover{padding:15px 28px;border-radius:0 0 26px 26px}}
       .frame{animation:summit 1.25s cubic-bezier(.2,.74,.13,1) backwards}
       @keyframes summit{from{clip-path:inset(34% 35% round 22px);scale:.95}to{clip-path:inset(0 round 0);scale:1}}
       .beam{animation-delay:.55s}
@@ -143,12 +151,12 @@
    this.watch=new IntersectionObserver(([entry])=>this.toggleAttribute("resting",!entry.isIntersecting));
    this.watch.observe(this);
    const button=root.querySelector('button');
-   const go=()=>{
+   const go=(e)=>{
     const target=document.querySelector(this.getAttribute('target')||'main');
     if(!target)return;
     target.tabIndex=-1;
     target.focus({preventScroll:true});
-    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
+    target.scrollIntoView({behavior:e.detail===0||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
    };
    button.onclick=go;
    import(new URL("entrance.js",base).href).then(({mount})=>{

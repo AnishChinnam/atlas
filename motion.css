@@ -2,12 +2,12 @@
   :is(button, .poster .edge a, [role="button"]):not(:disabled) {
     transition-property:
       background-color, color, border-color, box-shadow, translate, scale;
-    transition-duration: 140ms, 140ms, 140ms, 140ms, 140ms, 160ms;
+    transition-duration: 140ms, 140ms, 140ms, 140ms, 140ms, 150ms;
     transition-timing-function: ease-out;
   }
   :is(button, .poster .edge a, [role="button"]):not(:disabled):active {
     scale: 0.97;
-    transition-duration: 100ms;
+    transition-duration: 150ms;
   }
   @supports (interpolate-size: allow-keywords) and
     selector(details::details-content) {
@@ -54,4 +54,16 @@
 }
 .bar nav.motion-rail button.active {
   box-shadow: none !important;
+}
+
+:where(button, a, summary, [role="button"]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+:focus-visible, :focus-visible::after, :focus-visible::before {
+  transition-duration: 0s !important;
+}
+html:has(:focus-visible) { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
 }
