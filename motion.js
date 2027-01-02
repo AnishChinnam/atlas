@@ -129,27 +129,21 @@
       const t = Math.min(1, Math.max(0, x));
       return t * t * (3 - 2 * t);
     };
-    let pending = 0;
-    function draw() {
-      pending = 0;
-      const {width, height, top} = cover.getBoundingClientRect();
-      const progress = smooth(-top / height);
-      if (reduced.matches || !height || !width || progress === 0 || progress === 1) {
-        canvas.remove();
-        art?.style.removeProperty('scale');
-        return;
-      }
-      if (!canvas.isConnected) root.append(canvas);
-      const ratio = Math.min(devicePixelRatio, 1.5, 1920 / width);
+    if (!window.ViewTimeline || !CSS.supports('animation-range: exit 0% exit 100%')) return;
+
+    // Rasterize only on size changes. Native scroll timelines move the finished layer.
+    const resize = new ResizeObserver(([entry]) => {
+      const {width, height} = entry.contentRect;
+      if (!width || !height || reduced.matches) return;
+      const progress = .48;
+      const rise = 1, fade = 1;
+      const ratio = Math.min(devicePixelRatio, 1.25, 1440 / width);
       const w = Math.round(width * ratio), h = Math.round(height * ratio);
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
       }
       ctx.clearRect(0, 0, w, h);
-      const rise = smooth(progress / .45);
-      const fade = 1 - smooth((progress - .45) / .45);
-      if (art) art.style.scale = String(1 + .13 * rise);
       const count = width < 600 ? 32 : 64;
       const ink = ctx.createLinearGradient(0, 0, w, 0);
       ink.addColorStop(0, '#ffd997');
@@ -160,7 +154,7 @@
       for (let i = 0; i < count; i++) {
         const lane = 2 * i / (count - 1) - 1;
         const phase = progress * 4 + lane * .85;
-        const end = smooth(progress * 2.3 - .09 * Math.sin(i * 17));
+        const end = 1 - .055 * Math.sin(i * 17) ** 2;
         ctx.globalAlpha = rise * fade * (.2 + .5 * (i % 7) / 6);
         ctx.lineWidth = ratio * (i % 6 ? .75 : 1.6);
         ctx.beginPath();
@@ -177,18 +171,27 @@
         ctx.arc(w * end, y, ratio * (i % 7 ? 1.6 : 3), 0, 2 * Math.PI);
         ctx.fill();
       }
-    }
-    function queue() {
-      if (!pending) pending = requestAnimationFrame(draw);
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) window.addEventListener('scroll', queue, {passive:true});
-      else window.removeEventListener('scroll', queue);
-      queue();
     });
-    observer.observe(cover);
-    reduced.addEventListener('change', queue);
-    window.addEventListener('resize', queue);
+    const animations = [];
+    function sync() {
+      resize.disconnect();
+      animations.splice(0).forEach(animation => animation.cancel());
+      canvas.remove();
+      if (reduced.matches) return;
+      const timeline = new ViewTimeline({subject: cover});
+      const timing = {timeline, rangeStart: 'exit 0%', rangeEnd: 'exit 90%', fill: 'both'};
+      canvas.style.opacity = '0';
+      root.append(canvas);
+      resize.observe(cover);
+      animations.push(canvas.animate([
+        {opacity: 0, transform: 'translate3d(-18%, -12%, 0) scaleY(.65)'},
+        {opacity: .9, transform: 'translate3d(0, 0, 0) scaleY(1)', offset: .45},
+        {opacity: 0, transform: 'translate3d(12%, 27%, 0) scaleY(.48)'}
+      ], timing));
+      if (art) animations.push(art.animate([{scale: '1'}, {scale: '1.11'}], timing));
+    }
+    reduced.addEventListener('change', sync);
+    sync();
   }
   if (document.readyState !== 'complete' && !document.querySelector('project-cover, .poster')) document.addEventListener('DOMContentLoaded', mount);
   else mount();
